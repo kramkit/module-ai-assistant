@@ -1,0 +1,158 @@
+[
+    {
+        "module": "KramKit_Blog",
+        "name": "KramKit Blog",
+        "summary": "KramKit Blog for Magento with editorial review, shoppable guides and reading series",
+        "package": "kramkit/module-blog"
+    },
+    {
+        "module": "KramKit_Checkout",
+        "name": "KramKit Checkout",
+        "summary": "A lightweight, server-rendered storefront checkout with live order review for Magento 2",
+        "package": "kramkit/module-checkout"
+    },
+    {
+        "module": "KramKit_CheckoutAdobePayments",
+        "name": "KramKit Checkout Adobe Payment Services",
+        "summary": "Adobe Payment Services PayPal approval for KramKit Checkout on Magento 2",
+        "package": "kramkit/module-checkout-adobe-payments"
+    },
+    {
+        "module": "KramKit_CheckoutAdyen",
+        "name": "KramKit Checkout Adyen",
+        "summary": "Adyen cards and bank redirects for KramKit Checkout",
+        "package": "kramkit/module-checkout-adyen"
+    },
+    {
+        "module": "KramKit_CheckoutBraintree",
+        "name": "KramKit Checkout Braintree",
+        "summary": "Braintree Hosted Fields support for KramKit Checkout on Magento 2",
+        "package": "kramkit/module-checkout-braintree"
+    },
+    {
+        "module": "KramKit_CheckoutInsights",
+        "name": "KramKit Checkout Insights",
+        "summary": "Optional server-side checkout layout experiments for Magento 2",
+        "package": "kramkit/module-checkout-insights"
+    },
+    {
+        "module": "KramKit_CheckoutMollie",
+        "name": "KramKit Checkout Mollie",
+        "summary": "Mollie hosted payment support for KramKit Checkout on Magento 2",
+        "package": "kramkit/module-checkout-mollie"
+    },
+    {
+        "module": "KramKit_CheckoutMultiSafepay",
+        "name": "KramKit Checkout for MultiSafepay",
+        "summary": "MultiSafepay hosted payments for KramKit Checkout on Magento 2",
+        "package": "kramkit/module-checkout-multisafepay"
+    },
+    {
+        "module": "KramKit_CheckoutPayNL",
+        "name": "KramKit Checkout PAY.",
+        "summary": "PAY. hosted payment support for KramKit Checkout on Magento 2",
+        "package": "kramkit/module-checkout-paynl"
+    },
+    {
+        "module": "KramKit_CheckoutPayplug",
+        "name": "KramKit Checkout for Payplug",
+        "summary": "Payplug hosted payment support for KramKit Checkout on Magento 2",
+        "package": "kramkit/module-checkout-payplug"
+    },
+    {
+        "module": "KramKit_CheckoutPaytrail",
+        "name": "KramKit Checkout Paytrail",
+        "summary": "Paytrail hosted payment support for KramKit Checkout on Magento 2",
+        "package": "kramkit/module-checkout-paytrail"
+    },
+    {
+        "module": "KramKit_CheckoutQuickPay",
+        "name": "KramKit Checkout for QuickPay",
+        "summary": "QuickPay hosted payment support for KramKit Checkout on Magento 2",
+        "package": "kramkit/module-checkout-quickpay"
+    },
+    {
+        "module": "KramKit_CheckoutStripe",
+        "name": "KramKit Checkout – Stripe",
+        "summary": "Hosted Stripe Checkout support for KramKit Checkout on Magento 2",
+        "package": "kramkit/module-checkout-stripe"
+    },
+    {
+        "module": "KramKit_CheckoutWorldline",
+        "name": "KramKit Checkout for Worldline Direct",
+        "summary": "Worldline Direct hosted payments for KramKit Checkout on Magento 2",
+        "package": "kramkit/module-checkout-worldline"
+    },
+    {
+        "module": "KramKit_ElasticSearch",
+        "name": "KramKit Search Studio",
+        "summary": "KramKit Search Studio for Magento with instant discovery, relevance rules and search analytics",
+        "package": "kramkit/module-elastic-search"
+    },
+    {
+        "module": "KramKit_EmailTemplates",
+        "name": "KramKit Email Studio",
+        "summary": "KramKit Email Studio for responsive Magento transactional templates, revisions and scoped publishing",
+        "package": "kramkit/module-email-templates"
+    },
+    {
+        "module": "KramKit_EuVat",
+        "name": "KramKit EU VAT",
+        "summary": "KramKit EU VAT for Magento 2 with registry checks, per-address tax decisions and order evidence",
+        "package": "kramkit/module-eu-vat"
+    },
+    {
+        "module": "KramKit_FreeGift",
+        "name": "KramKit Free Gift",
+        "summary": "Cart rewards, gift selection and promotional pricing for Magento 2",
+        "package": "kramkit/module-free-gift"
+    },
+    {
+        "module": "KramKit_GoogleAnalytics",
+        "name": "KramKit Google Analytics / GTM",
+        "summary": "KramKit Google Analytics / GTM for Magento 2 with GA4 ecommerce, Consent Mode and Measurement Protocol",
+        "package": "kramkit/module-google-analytics"
+    },
+    {
+        "module": "KramKit_LayerNavigation",
+        "name": "KramKit Improved Layered Navigation",
+        "summary": "KramKit Improved Layered Navigation for Magento 2, Hyvä and Luma",
+        "package": "kramkit/module-layer-navigation"
+    },
+    {
+        "module": "KramKit_LumaCsp",
+        "name": "KramKit Luma CSP",
+        "summary": "KramKit.com strict CSP support for Magento Luma catalog listings",
+        "package": "kramkit/module-luma-csp"
+    },
+    {
+        "module": "KramKit_OrderExport",
+        "name": "KramKit Order Export",
+        "summary": "Order Export for Magento with versioned profiles, streaming files and verified delivery history",
+        "package": "kramkit/module-order-export"
+    },
+    {
+        "module": "KramKit_PageSpeedOptimizer",
+        "name": "KramKit Page Speed Optimizer",
+        "summary": "KramKit Page Speed Optimizer for Magento storefronts, media and performance budgets",
+        "package": "kramkit/module-page-speed-optimizer"
+    },
+    {
+        "module": "KramKit_PdfStudio",
+        "name": "KramKit PDF Studio",
+        "summary": "KramKit PDF Studio for scoped, versioned sales, warehouse and catalog documents",
+        "package": "kramkit/module-pdf-studio"
+    },
+    {
+        "module": "KramKit_SeoSuite",
+        "name": "KramKit SEO Suite",
+        "summary": "KramKit SEO Suite for Magento 2 storefronts, Hyvä and Luma",
+        "package": "kramkit/module-seo-suite"
+    },
+    {
+        "module": "KramKit_StoreHealth",
+        "name": "KramKit Store Health & Diagnostics",
+        "summary": "Store Health & Diagnostics for Magento with store-specific checks, incident history and change alerts",
+        "package": "kramkit/module-store-health"
+    }
+]

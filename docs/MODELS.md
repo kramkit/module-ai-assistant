@@ -1,0 +1,16 @@
+# Model availability review
+
+Reviewed on 23 December 2026 using provider documentation and the [OpenRouter model inventory](https://openrouter.ai/api/v1/models). Listings show capabilities advertised for that route. A listing does not establish capacity, a commercial entitlement, permission to process merchant data, a regional processing guarantee or a successful completion from our account. No shared route is authorized by this review.
+
+| Candidate | Evidence and implications |
+| --- | --- |
+| GPT-OSS 120B and 20B | Groq lists both on its [rate limits page](https://console.groq.com/docs/rate-limits) and documents [strict JSON schema](https://console.groq.com/docs/structured-outputs) and [function calls](https://console.groq.com/docs/tool-use/overview). Use one format per request. Omit streaming and built-in tools. Enforce account limits and check [data controls](https://console.groq.com/docs/your-data) including temporary logging. |
+| Qwen3.8 27B | The [free listing](https://openrouter.ai/qwen/qwen3.8-27b:free) describes a rate-limited route without EU in-region routing. The live inventory check returned paid, batch and TEE variants with schema and tool parameters. It did not return the free ID. Exclude it from the free pool until the exact route and region are verified. |
+| Nemotron 3.5 Super VL | The [NVIDIA free route](https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free) advertised zero input/output token prices and both tool and schema parameters in the inventory. Its trial disclosure describes logging and excludes confidential and personal data. Keep merchant traffic off this endpoint pending explicit service and data-use review. |
+| GLM 4.7 Flash | [Workers AI](https://developers.cloudflare.com/workers-ai/models/glm-4.7-flash/) lists function calling and a response format. Use [JSON mode](https://developers.cloudflare.com/workers-ai/features/json-mode/) in the Magento adapter and test the specific schema before admission. The [Workers allocation](https://developers.cloudflare.com/workers-ai/platform/pricing/) is finite. Paid account overages need a budget gate. The inspected OpenRouter route had positive token prices. |
+
+## Admission to a shared pool
+
+Require a current catalog entry, provider account terms permitting the intended workload, approved processing region and retention policy, account quota, a tested schema and a valid entitlement. Do not infer European residency from the merchant's language. Exclude routes that cannot meet a required location. Check completion, refusal, malformed output, unsupported parameter, quota and timeout cases with synthetic fixtures before enabling a route. Recheck on each model or policy change. Keep shared spending authorizations and credentials on the gateway.
+
+The gateway must treat a free allowance on a billed account as exhausted before overage becomes possible. Reserve capacity for maximum input and output cost atomically against the installation and global ceilings. Reconcile actual usage, retain ambiguous reservations for investigation and deduplicate retries. A quota error may advance only to another eligible free route or an explicitly authorized, budgeted paid route. The Magento client never silently switches a personal request to this pool.

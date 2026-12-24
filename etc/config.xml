@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <kramkit_assistant>
+            <general>
+                <enabled>1</enabled>
+                <all_pages>0</all_pages>
+                <ai>0</ai>
+                <notifications>0</notifications>
+                <recommendations>0</recommendations>
+            </general>
+            <provider>
+                <mode>shared</mode>
+                <structured_output>json_schema</structured_output>
+            </provider>
+        </kramkit_assistant>
+    </default>
+</config>

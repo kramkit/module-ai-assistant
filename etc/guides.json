@@ -1,0 +1,26 @@
+[
+    {
+        "module": "KramKit_FreeGift",
+        "versions": [
+            "2.2.0"
+        ],
+        "title": "Create and test a gift campaign",
+        "body": "Open Marketing → Promotions → Free Gift Campaigns. Choose a starting offer, select eligible products and simulate a basket before enabling the campaign. New installations have no campaigns. Paid add-ons require an explicit shopper choice."
+    },
+    {
+        "module": "KramKit_FreeGift",
+        "versions": [
+            "2.2.0"
+        ],
+        "title": "Choose where shoppers see gift offers",
+        "body": "Use Stores → Configuration → Sales → KramKit Free Gift. The shortcut, product preview, category banners, cart picker and checkout picker can vary by website or store view. Campaign rules and the master switch remain separate. With no cart picker, shoppers may depend on checkout for their reward choice."
+    },
+    {
+        "module": "KramKit_FreeGift",
+        "versions": [
+            "2.2.0"
+        ],
+        "title": "Represent a free gift on a sales document",
+        "body": "In a free campaign, keep Zero unit price or choose a regular price with a 100% discount. The representation follows the reward through checkout, orders, invoices and credit memos. Review the effect with a test order."
+    }
+]

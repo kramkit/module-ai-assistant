@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="kramkit_assistant_config_action" resource="default" engine="innodb"
+           comment="KramKit Assistant Configuration Action Audit">
+        <column xsi:type="varchar" name="action_id" length="32" nullable="false" comment="Action ID"/>
+        <column xsi:type="int" name="admin_id" unsigned="true" nullable="false" comment="Administrator ID"/>
+        <column xsi:type="varchar" name="module" length="128" nullable="false" comment="Module"/>
+        <column xsi:type="varchar" name="scope" length="8" nullable="false" comment="Configuration Scope"/>
+        <column xsi:type="int" name="scope_id" unsigned="true" nullable="false" comment="Scope ID"/>
+        <column xsi:type="varchar" name="status" length="16" nullable="false" comment="Action Status"/>
+        <column xsi:type="mediumtext" name="payload" nullable="false" comment="Preview and Configuration Snapshots"/>
+        <column xsi:type="boolean" name="refresh_pending" nullable="false" default="false"
+                comment="Runtime Refresh Pending"/>
+        <column xsi:type="bigint" name="created_at" unsigned="true" nullable="false" comment="Preview Timestamp"/>
+        <column xsi:type="bigint" name="expires_at" unsigned="true" nullable="false" comment="Confirmation Deadline"/>
+        <column xsi:type="bigint" name="applied_at" unsigned="true" nullable="true" comment="Apply Timestamp"/>
+        <column xsi:type="bigint" name="rolled_back_at" unsigned="true" nullable="true" comment="Rollback Timestamp"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="action_id"/>
+        </constraint>
+        <index referenceId="KRAMKIT_ASSISTANT_CONFIG_ACTION_HISTORY" indexType="btree">
+            <column name="admin_id"/>
+            <column name="module"/>
+            <column name="scope"/>
+            <column name="scope_id"/>
+            <column name="created_at"/>
+        </index>
+    </table>
+    <table name="kramkit_assistant_offer_state" resource="default" engine="innodb" comment="Assistant Local Offer Limits">
+        <column xsi:type="smallint" name="id" unsigned="true" nullable="false" comment="Singleton ID"/>
+        <column xsi:type="varchar" name="month" length="7" nullable="false" comment="UTC Calendar Month"/>
+        <column xsi:type="smallint" name="month_count" unsigned="true" nullable="false" default="0" comment="Offer Count"/>
+        <column xsi:type="bigint" name="last_product" unsigned="true" nullable="false" default="0" comment="Last Product Offer UTC"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="id"/></constraint>
+    </table>
+</schema>

@@ -1,0 +1,90 @@
+<?php
+/** @var \KramKit\AiAssistant\Block\Adminhtml\Widget $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$settings = $block->settings();
+if (!$settings) {
+    return;
+}
+$init = ['KramKit_AiAssistant/js/widget' => $settings];
+?>
+<aside class="kk-assist" aria-label="<?= $escaper->escapeHtmlAttr(__('KramKit Assistant')) ?>"
+       data-mage-init="<?= $escaper->escapeHtmlAttr(json_encode($init, JSON_THROW_ON_ERROR)) ?>">
+    <button type="button" class="kk-launch" aria-expanded="false" aria-controls="kk-panel">
+        <span aria-hidden="true">✦</span> <?= $escaper->escapeHtml(__('Assistant')) ?>
+        <span class="kk-unread" hidden></span>
+    </button>
+    <section id="kk-panel" hidden>
+        <header>
+            <div>
+                <strong><?= $escaper->escapeHtml(__('KramKit Assistant')) ?></strong>
+                <small><?= $escaper->escapeHtml($settings['module'] . ' · ' . $settings['scope']) ?></small>
+            </div>
+            <button type="button" class="kk-close" aria-label="<?= $escaper->escapeHtmlAttr(__('Close')) ?>">×</button>
+        </header>
+        <nav aria-label="<?= $escaper->escapeHtmlAttr(__('Assistant tools')) ?>">
+            <button type="button" data-tab="chat"><?= $escaper->escapeHtml(__('Ask')) ?></button>
+            <?php if ($settings['features']['apply']): ?>
+                <button type="button" data-tab="plans" hidden><?= $escaper->escapeHtml(__('Settings')) ?></button>
+            <?php endif; ?>
+            <?php if ($settings['features']['diagnostics']): ?>
+                <button type="button" data-tab="report"><?= $escaper->escapeHtml(__('Health')) ?></button>
+            <?php endif; ?>
+            <?php if ($settings['features']['support']): ?>
+                <button type="button" data-tab="support"><?= $escaper->escapeHtml(__('Tickets')) ?></button>
+            <?php endif; ?>
+        </nav>
+        <div class="kk-body">
+            <div data-pane="chat">
+                <p class="kk-note"><?= $escaper->escapeHtml(__('Ask about this page or search the local catalog. Keep personal data and credentials out of messages.')) ?></p>
+                <div class="kk-thread" aria-live="polite"></div>
+            </div>
+            <div data-pane="plans" hidden></div>
+            <div data-pane="report" hidden></div>
+            <?php if ($settings['features']['support']): ?>
+                <div data-pane="support" hidden>
+                    <div class="kk-tickets"></div>
+                    <div class="kk-case"></div>
+                    <div class="kk-new">
+                        <label><?= $escaper->escapeHtml(__('Request type')) ?>
+                            <select class="kk-type">
+                                <?php foreach (\KramKit\AiAssistant\Model\Support::types() as $code => $label): ?>
+                                    <option value="<?= $escaper->escapeHtmlAttr($code) ?>"><?= $escaper->escapeHtml($label) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </label>
+                        <label class="kk-count-feature" hidden>
+                            <input type="checkbox" class="kk-share-need">
+                            <?= $escaper->escapeHtml(__('Count this request for the selected product. This also requires workspace approval.')) ?>
+                        </label>
+                        <label><?= $escaper->escapeHtml(__('Subject')) ?>
+                            <input class="kk-subject" maxlength="120" autocomplete="off"/>
+                        </label>
+                    </div>
+                    <label><?= $escaper->escapeHtml(__('Message')) ?>
+                        <textarea class="kk-body-text" rows="4" maxlength="1800"></textarea>
+                    </label>
+                    <button type="button" data-do="draft"><?= $escaper->escapeHtml(__('Review message')) ?></button>
+                    <div class="kk-draft"></div>
+                </div>
+            <?php endif; ?>
+        </div>
+        <div class="kk-status" role="status"></div>
+        <footer>
+            <textarea class="kk-question" rows="2" maxlength="1800"
+                      aria-label="<?= $escaper->escapeHtmlAttr(__('Question')) ?>"
+                      placeholder="<?= $escaper->escapeHtmlAttr(__('How can I improve these settings?')) ?>"></textarea>
+            <div class="kk-row">
+                <button type="button" data-do="search"><?= $escaper->escapeHtml(__('Search locally')) ?></button>
+                <?php if ($settings['features']['sync']): ?>
+                    <button type="button" data-do="sync"><?= $escaper->escapeHtml(__('Sync catalog')) ?></button>
+                <?php endif; ?>
+                <?php if ($settings['features']['chat']): ?>
+                    <button type="button" data-do="ask" class="kk-primary"><?= $escaper->escapeHtml(__('Send to AI')) ?></button>
+                <?php endif; ?>
+            </div>
+            <?php if ($settings['features']['chat']): ?>
+                <small><?= $escaper->escapeHtml(__('Sending includes this page, your question, recent turns and permitted store settings.')) ?></small>
+            <?php endif; ?>
+        </footer>
+    </section>
+</aside>

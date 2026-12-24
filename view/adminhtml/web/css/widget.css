@@ -1,0 +1,84 @@
+.kk-assist {
+    --ink: #152f36;
+    --teal: #075e58;
+    --line: #dce5e4;
+    position: fixed;
+    right: 22px;
+    bottom: 18px;
+    z-index: 750;
+    font: 14px/1.45 'Open Sans', Arial, sans-serif;
+    color: var(--ink);
+}
+.kk-assist [hidden] { display: none !important; }
+.kk-assist *, .kk-assist *:before { box-sizing: border-box; }
+.kk-assist button {
+    background: #f3f7f6;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 8px 11px;
+    font: 600 13px/1.35 'Open Sans', Arial, sans-serif;
+    box-shadow: none;
+    white-space: normal;
+}
+.kk-assist button:hover { background: #e0efed; border-color: #7ca9a4; }
+.kk-assist :focus-visible { outline: 3px solid #3ab4b2; outline-offset: 1px; }
+.kk-assist .kk-primary, .kk-assist .kk-launch { background: var(--teal); color: white; border-color: var(--teal); }
+.kk-assist .kk-primary:hover, .kk-assist .kk-launch:hover { background: #00423e; }
+.kk-assist .kk-launch { padding: 11px 17px; border-radius: 25px; box-shadow: 0 4px 15px #12333138; }
+.kk-assist .kk-launch span { color: #a5f2d9; font-size: 16px; }
+.kk-assist #kk-panel {
+    display: flex;
+    flex-direction: column;
+    width: min(416px, calc(100vw - 32px));
+    height: min(650px, calc(100vh - 52px));
+    background: white;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 10px 46px #122f3536;
+}
+.kk-assist header, .kk-assist .kk-row, .kk-assist nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+}
+.kk-assist header { padding: 16px 18px; background: var(--ink); color: white; justify-content: space-between; }
+.kk-assist header > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.kk-assist header strong { font-size: 17px; }
+.kk-assist .kk-close { background: transparent; color: white; border: none; font-size: 23px; padding: 2px 8px; }
+.kk-assist small { display: block; font-size: 12px; font-weight: normal; margin-top: 5px; color: #52666a; }
+.kk-assist header small { color: #b8dad8; }
+.kk-assist nav { padding: 6px 14px 0; border-bottom: 1px solid var(--line); }
+.kk-assist nav button { border: none; background: white; border-radius: 0; padding: 10px 9px; }
+.kk-assist nav button[aria-pressed=true] { box-shadow: inset 0 -3px var(--teal); color: var(--teal); }
+.kk-assist .kk-body { flex: 1; padding: 14px 18px; overflow: auto; overflow-wrap: anywhere; overscroll-behavior: contain; }
+.kk-assist p { margin: 0 0 10px; white-space: pre-wrap; }
+.kk-assist .kk-note, .kk-assist .kk-status { color: #52666a; font-size: 13px; }
+.kk-assist .kk-status:not(:empty) { padding: 9px 18px; background: #fff5db; color: #68430e; }
+.kk-assist .kk-bubble, .kk-assist .kk-card { background: #f0f6f5; padding: 12px; border-radius: 9px; margin: 10px 0; }
+.kk-assist .kk-bubble { margin-left: 38px; white-space: pre-wrap; }
+.kk-assist .kk-card { background: #fff; border: 1px solid var(--line); }
+.kk-assist .kk-card strong, .kk-assist .kk-card a { display: block; margin-bottom: 5px; color: var(--teal); }
+.kk-assist .kk-card p { font-size: 13px; }
+.kk-assist input:not([type=checkbox]), .kk-assist textarea, .kk-assist select {
+    display: block;
+    border: 1px solid #a9bcb9;
+    border-radius: 7px;
+    width: 100%;
+    background: white;
+    font: inherit;
+    color: var(--ink);
+    padding: 9px;
+    margin: 4px 0 9px;
+}
+.kk-assist textarea { resize: vertical; max-height: 130px; }
+.kk-assist label { display: block; margin: 10px 0; }
+.kk-assist input[type=checkbox] { vertical-align: middle; margin: 0 8px 0 0; }
+.kk-assist footer { border-top: 1px solid var(--line); padding: 10px 15px 14px; }
+.kk-assist footer .kk-primary { margin-left: auto; }
+.kk-assist .kk-tickets button { display: block; width: 100%; text-align: left; margin-bottom: 6px; }
+.kk-assist .kk-body button { margin: 3px 4px 3px 0; }
+.kk-assist .kk-error { color: #a43620; }
+@media (max-width: 490px) { .kk-assist { bottom: 12px; right: 12px; } }

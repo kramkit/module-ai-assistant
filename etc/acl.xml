@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Magento_Backend::system">
+                    <resource id="Magento_Backend::tools">
+                        <resource id="KramKit_AiAssistant::assistant" title="KramKit AI Assistant" translate="title" sortOrder="71">
+                            <resource id="KramKit_AiAssistant::use" title="Open Assistant and search documentation" translate="title"/>
+                            <resource id="KramKit_AiAssistant::chat" title="Send questions and limited store context to AI" translate="title"/>
+                            <resource id="KramKit_AiAssistant::apply" title="Review, apply and undo configuration plans" translate="title"/>
+                            <resource id="KramKit_AiAssistant::diagnostics" title="Read cron, index and cache status" translate="title"/>
+                            <resource id="KramKit_AiAssistant::maintain" title="Request limited cache and index maintenance" translate="title"/>
+                            <resource id="KramKit_AiAssistant::support" title="Manage personal support tickets" translate="title"/>
+                            <resource id="KramKit_AiAssistant::sync" title="Refresh the public KramKit catalog" translate="title"/>
+                        </resource>
+                    </resource>
+                </resource>
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="KramKit_AiAssistant::config" title="Configure KramKit AI Assistant and credentials" translate="title"/>
+                        </resource>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>
