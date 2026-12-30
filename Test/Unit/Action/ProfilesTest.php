@@ -28,7 +28,7 @@ class ProfilesTest extends TestCase
         return new Profiles($registrar);
     }
 
-    public function testEachCatalogProductShipsItsOwnConfiguration(): void
+    public function testCatalogDistinguishesGuidanceFromConfiguration(): void
     {
         $profiles = $this->profiles();
         $catalog = json_decode(file_get_contents(dirname(__DIR__, 3) . '/etc/products.json'), true, 8, JSON_THROW_ON_ERROR);
@@ -43,7 +43,9 @@ class ProfilesTest extends TestCase
         $registry = new ProviderRegistry($manager, $policy, $profiles, [
             'KramKit_FreeGift' => new \KramKit\FreeGift\Model\Assistant\ConfigurationProvider(),
         ]);
-        self::assertCount(26, array_unique(array_column($catalog, 'module')));
+        self::assertCount(count($catalog), array_unique(array_column($catalog, 'module')));
+        self::assertCount(count($catalog), array_unique(array_column($catalog, 'package')));
+        self::assertCount(26, array_filter($catalog, static fn (array $item) => empty($item['guidance_only'])));
         foreach ($catalog as $product) {
             $module = $product['module'];
             $package = json_decode(file_get_contents($root . '/' . $module . '/composer.json'), true, 8, JSON_THROW_ON_ERROR);
@@ -57,6 +59,10 @@ class ProfilesTest extends TestCase
                 }
                 $found += $definition['fields'];
                 self::assertStringNotContainsString('kramkit_', json_encode($registry->schema($definition['fields'])));
+            }
+            if (!empty($product['guidance_only'])) {
+                self::assertSame([], $found, $module);
+                continue;
             }
             self::assertNotEmpty($found, $module);
             foreach ($found as $alias => $field) {

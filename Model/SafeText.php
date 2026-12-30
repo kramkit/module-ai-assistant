@@ -15,13 +15,24 @@ class SafeText
             throw new LocalizedException(__('Enter a message of up to %1 characters.', $max));
         }
         if (preg_match('/(?:\b(?:\d{1,3}\.){3}\d{1,3}\b|(?:\b[\da-f]{1,4}:){3,}|<[^>]+>)/iu', $value)
-            || preg_match('/-----BEGIN |(?:authorization|cookie|bearer|password|secret|api[ _-]?key|token|passwd|session[ _-]?id|customer[ _-]?id)\s*[=: ]\s*\S+/iu', $value)
-            || preg_match('~(?:https?://|www\.|\S+@\S+\.\S+|[A-Za-z0-9_+/=-]{28,}|(?:\d[\s().+-]*){8,})~iu', $value)
+            || preg_match('/-----BEGIN |(?:authorization|cookie(?! consent\b(?!\s*[:=]))|bearer|password|secret|api[ _-]?key|token|passwd|session[ _-]?id|customer[ _-]?id)\s*[=: ]\s*\S+/iu', $value)
+            || preg_match('~(?:https?://|www\.|\S+@\S+\.\S+|(?:\d[\s().+-]*){8,})~iu', $value)
             || preg_match('/(?:sk-|ghp_|AIza|xox[baprs]-|eyJ)[a-zA-Z0-9_-]{5,}/', $value)
+            || $this->hasUnknownIdentifier($value)
         ) {
             throw new LocalizedException(__('Remove personal details, credentials, long identifiers and URLs before sending.'));
         }
         return trim($value);
+    }
+
+    private function hasUnknownIdentifier(string $value): bool
+    {
+        if (!preg_match_all('~[A-Za-z0-9_+/=-]{28,}~', $value, $tokens)) {
+            return false;
+        }
+        // Only complete public identifiers shipped with this module can pass the length check.
+        $products = json_decode(file_get_contents(dirname(__DIR__) . '/etc/products.json'), true, 8, JSON_THROW_ON_ERROR);
+        return (bool)array_diff($tokens[0], array_column($products, 'module'), array_column($products, 'package'));
     }
 
     public function link(mixed $value): ?string

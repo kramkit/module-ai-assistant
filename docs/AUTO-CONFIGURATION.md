@@ -77,6 +77,6 @@ The two Checkout remaps and seven product-specific boolean validators are indivi
 
 ## KramKit.com
 
-Match guidance to a verified Composer package, Magento module name and installed version. A manually copied module may have an unknown version. Avoid version-specific claims without release evidence. The same boundary applies to all 26 products. The catalog identifies products and releases, while local Magento descriptors and permissions control available actions. A catalog entry, release description or AI response cannot add a field or authorize a write. Keep descriptors inside their product releases. The public catalog must never distribute executable configuration instructions.
+Match guidance to a verified Composer package, Magento module name and installed version. A manually copied module may have an unknown version. Avoid version-specific claims without release evidence. This boundary applies to every product. The 37 guidance-only entries in the bundled catalog have no local configuration profile. The guidance_only marker documents coverage for testing. The catalog identifies products and releases, while local Magento descriptors and permissions control available actions. A catalog entry, release description or AI response cannot add a field or authorize a write. Keep descriptors inside their product releases. The public catalog must never distribute executable configuration instructions.
 
 For local verification, dependencies and service limits see [implementation evidence](STATUS.md).

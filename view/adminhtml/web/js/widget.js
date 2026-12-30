@@ -354,7 +354,7 @@ define(['jquery', 'mage/translate'], function ($, $t) {
             launch.prop('hidden', false).attr('aria-expanded', 'false').trigger('focus');
         }
 
-        launch.on('click', function () {
+        launch.prop('disabled', false).on('click', function () {
             launch.prop('hidden', true).attr('aria-expanded', 'true');
             panel.prop('hidden', false);
             root.find('.kk-close').trigger('focus');

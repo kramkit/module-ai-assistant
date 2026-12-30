@@ -9,7 +9,7 @@ $init = ['KramKit_AiAssistant/js/widget' => $settings];
 ?>
 <aside class="kk-assist" aria-label="<?= $escaper->escapeHtmlAttr(__('KramKit Assistant')) ?>"
        data-mage-init="<?= $escaper->escapeHtmlAttr(json_encode($init, JSON_THROW_ON_ERROR)) ?>">
-    <button type="button" class="kk-launch" aria-expanded="false" aria-controls="kk-panel">
+    <button type="button" class="kk-launch" aria-expanded="false" aria-controls="kk-panel" disabled>
         <span aria-hidden="true">✦</span> <?= $escaper->escapeHtml(__('Assistant')) ?>
         <span class="kk-unread" hidden></span>
     </button>

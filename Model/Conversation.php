@@ -75,13 +75,24 @@ TEXT;
         $this->access->requirePermission('chat');
         $question = $this->safe->input($question);
         $installed = $this->central->inventory();
-        $caps = $this->capabilities($page);
-        $items = $this->knowledge->search($question, $page['module'], $installed);
+        $memory = (array)$this->session->getData('kramkit_assistant_turns');
+        $route = $this->router->conversationScope();
+        $history = $route !== null && ($memory['route'] ?? null) === $route ? ($memory['token'] ?? null) : null;
+        $turns = $history === $token && ($memory['expires'] ?? 0) > time() ? $memory['turns'] : [];
+        $previous = $turns ? ($memory['module'] ?? $page['module']) : $page['module'];
+        $lookup = $this->knowledge->lookup($question, $previous, $installed);
+        $module = $lookup['module'];
+        $items = $lookup['items'];
+        if ($previous !== $module) {
+            $turns = [];
+        }
+        // Naming another product can select its documentation, never its write permissions.
+        $caps = $module === $page['module'] ? $this->capabilities($page) : [];
         $context = [
             'locale' => $this->replyLocale($adminLocale),
             'page' => $page['page'],
-            'module' => $page['module'],
-            'version' => $installed[$page['module']] ?? null,
+            'module' => $module,
+            'version' => $installed[$module] ?? null,
             'store' => $this->profile->build($page, (bool)$caps),
             'fields' => array_filter(
                 $caps['current'] ?? [],
@@ -91,10 +102,6 @@ TEXT;
             'evidence' => array_map(static fn ($row) => [$row['kind'], $row['title'], $row['text']], $items),
         ];
         $schema = $this->proposal->schema($caps);
-        $memory = (array)$this->session->getData('kramkit_assistant_turns');
-        $route = $this->router->conversationScope();
-        $history = $route !== null && ($memory['route'] ?? null) === $route ? ($memory['token'] ?? null) : null;
-        $turns = $history === $token && ($memory['expires'] ?? 0) > time() ? $memory['turns'] : [];
         $messages = [['role' => 'system', 'content' => self::INSTRUCTION]];
         foreach ($turns as $turn) {
             $messages[] = $turn;
@@ -118,7 +125,8 @@ TEXT;
         $turns[] = ['role' => 'user', 'content' => $question];
         $turns[] = ['role' => 'assistant', 'content' => mb_substr($reply['answer'], 0, 900)];
         $this->session->setData('kramkit_assistant_turns', [
-            'token' => $token, 'route' => $route, 'turns' => array_slice($turns, -4), 'expires' => time() + 900,
+            'token' => $token, 'route' => $route, 'module' => $module,
+            'turns' => array_slice($turns, -4), 'expires' => time() + 900,
         ]);
         return [
             'decision' => $reply['decision'],
