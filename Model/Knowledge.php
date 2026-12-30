@@ -67,17 +67,21 @@ class Knowledge
             $title = $this->words($doc['title']);
             foreach ($this->passages($doc['body']) as $chunk) {
                 $matches = count(array_intersect($terms, array_merge($title, $this->words($chunk))));
-                $setup = str_contains($chunk, 'Stores → Configuration')
-                    || str_starts_with($chunk, "Configuration\n") || in_array('configuration', $title, true);
+                $hasPath = str_contains($chunk, 'Stores → Configuration');
+                $setup = $hasPath || str_starts_with($chunk, "Configuration\n")
+                    || in_array('configuration', $title, true);
                 if ($configuration && $setup) {
                     $matches += 2;
                 }
                 // A translated question may share only the product name with the English guide.
                 if ($setup || str_starts_with($chunk, "Verification\n")) {
                     $section = $setup ? 'Configuration' : 'Verification';
-                    $reference[$section] ??= $this->item(
-                        'guide', $doc['title'] . ' — ' . $section, $chunk, $doc['url'] ?? null, 1
-                    );
+                    // The menu path may follow a paragraph about an optional feature.
+                    if (!isset($reference[$section]) || $hasPath) {
+                        $reference[$section] = $this->item(
+                            'guide', $doc['title'] . ' — ' . $section, $chunk, $doc['url'] ?? null, 1
+                        );
+                    }
                 }
                 if ($matches > $score) {
                     $score = $matches;

@@ -203,7 +203,8 @@ class BoundariesTest extends TestCase
             'products' => [['module' => 'KramKit_Blog', 'name' => 'Blog', 'summary' => 'Publish articles.']],
             'documents' => [[
                 'module' => 'KramKit_Blog', 'versions' => ['1.3.1'], 'title' => 'Blog',
-                'body' => "Overview\nBlog articles\n\nConfiguration\nStores → Configuration → General → KramKit Blog"
+                'body' => "Overview\nBlog articles\n\nConfiguration\nReview optional email delivery first."
+                    . "\n\nStores → Configuration → General → KramKit Blog"
                     . "\n\nVerification\nCheck the article listing.",
             ]],
         ]);
