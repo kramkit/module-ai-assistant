@@ -195,6 +195,32 @@ class BoundariesTest extends TestCase
         }
     }
 
+    public function testNameOnlyAndNonMatchingFollowUpRetainExactSetupAndVerification(): void
+    {
+        $central = $this->createStub(CentralInterface::class);
+        $central->method('catalog')->willReturn([
+            'version' => 3, 'services' => [],
+            'products' => [['module' => 'KramKit_Blog', 'name' => 'Blog', 'summary' => 'Publish articles.']],
+            'documents' => [[
+                'module' => 'KramKit_Blog', 'versions' => ['1.3.1'], 'title' => 'Blog',
+                'body' => "Overview\nBlog articles\n\nConfiguration\nStores → Configuration → General → KramKit Blog"
+                    . "\n\nVerification\nCheck the article listing.",
+            ]],
+        ]);
+        $reader = $this->createStub(Reader::class);
+        $reader->method('getModuleDir')->willReturn(dirname(__DIR__, 2) . '/etc');
+        $knowledge = new Knowledge($central, $reader, new SafeText());
+        foreach (['KramKit Blog?', 'And then?', 'How do I configure Blog?'] as $question) {
+            $items = $knowledge->search($question, 'KramKit_Blog', ['KramKit_Blog' => '1.3.1']);
+            $excerpts = implode("\n", array_column($items, 'text'));
+            self::assertSame(1, substr_count($excerpts, 'General → KramKit Blog'));
+            self::assertSame(1, substr_count($excerpts, 'Check the article listing.'));
+            self::assertLessThanOrEqual(4, count($items));
+        }
+        $items = $knowledge->search('And then?', 'KramKit_Blog', ['KramKit_Blog' => '1.3.0']);
+        self::assertNotContains('guide', array_column($items, 'kind'));
+    }
+
     public function testOlderCatalogCanUseExactSetupGuideUntilPublishedSetupIsAvailable(): void
     {
         $dir = dirname(__DIR__, 2) . '/etc';

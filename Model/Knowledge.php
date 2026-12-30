@@ -52,7 +52,7 @@ class Knowledge
             && isset($installed[$module]) && in_array($installed[$module], $doc['versions'], true);
         $documents = array_filter($catalog['documents'], $matchesVersion);
         // Earlier snapshots omit add-on guides and do not label the setup section.
-        if ($catalog['version'] !== null && $configuration && isset($installed[$module])
+        if ($catalog['version'] !== null && isset($installed[$module])
             && in_array($module, array_column($products, 'module'), true)
             && !preg_match('/^Configuration\R|Stores → Configuration/mu', implode("\n", array_column($documents, 'body')))
         ) {
@@ -60,16 +60,24 @@ class Knowledge
             $guides = json_decode(file_get_contents($dir . '/guides.json'), true, 8, JSON_THROW_ON_ERROR);
             $documents = array_merge(array_filter($guides, $matchesVersion), $documents);
         }
+        $reference = [];
         foreach ($documents as $doc) {
             $score = 0;
             $excerpt = '';
             $title = $this->words($doc['title']);
             foreach ($this->passages($doc['body']) as $chunk) {
                 $matches = count(array_intersect($terms, array_merge($title, $this->words($chunk))));
-                if ($configuration && (str_contains($chunk, 'Stores → Configuration')
-                    || str_starts_with($chunk, "Configuration\n") || in_array('configuration', $title, true))
-                ) {
+                $setup = str_contains($chunk, 'Stores → Configuration')
+                    || str_starts_with($chunk, "Configuration\n") || in_array('configuration', $title, true);
+                if ($configuration && $setup) {
                     $matches += 2;
+                }
+                // A translated question may share only the product name with the English guide.
+                if ($setup || str_starts_with($chunk, "Verification\n")) {
+                    $section = $setup ? 'Configuration' : 'Verification';
+                    $reference[$section] ??= $this->item(
+                        'guide', $doc['title'] . ' — ' . $section, $chunk, $doc['url'] ?? null, 1
+                    );
                 }
                 if ($matches > $score) {
                     $score = $matches;
@@ -78,6 +86,11 @@ class Knowledge
             }
             if ($score > 0) {
                 $items[] = $this->item('guide', $doc['title'], $excerpt, $doc['url'] ?? null, 1 + $score);
+            }
+        }
+        foreach ($reference as $section) {
+            if (!in_array($section['text'], array_column($items, 'text'), true)) {
+                $items[] = $section;
             }
         }
         foreach (['product' => $products, 'service' => $catalog['services']] as $kind => $entries) {
