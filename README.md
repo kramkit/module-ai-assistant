@@ -1,5 +1,7 @@
 # KramKit AI Assistant for Magento Admin
 
+> [Guide](https://kramkit.com/extensions/#KramKit_AiAssistant) · [Installation](https://github.com/kramkit/module-ai-assistant/blob/v0.1.1/README.md#installation) · [Check compatibility](https://kramkit.com/tools/compatibility/) · [Request a free assessment](https://kramkit.com/assessment/)
+
 This free module adds a compact assistant to KramKit Admin pages and pages with KramKit blocks. It can also run independently. It supports [41 reversible settings across all 26 KramKit products and add-ons](docs/AUTO-CONFIGURATION.md). It makes no storefront network requests.
 
 The 0.1.1 closed trial leaves AI questions and notifications off by default. The inventory connection does not grant chat or support access. Keep online features off during this trial. Existing operator settings are preserved.
