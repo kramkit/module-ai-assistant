@@ -7,11 +7,30 @@ use KramKit\AiAssistant\Model\Action\FieldPolicy;
 use KramKit\AiAssistant\Model\Action\Profiles;
 use KramKit\AiAssistant\Model\Action\ProviderRegistry;
 use Magento\Config\Model\Config\BackendFactory;
+use Magento\Config\Model\Config\Compiler\IncludeElement;
+use Magento\Config\Model\Config\SchemaLocator;
 use Magento\Config\Model\Config\Structure;
+use Magento\Config\Model\Config\Structure\Converter;
+use Magento\Config\Model\Config\Structure\Mapper\Dependencies;
+use Magento\Config\Model\Config\Structure\Mapper\ExtendsMapper;
+use Magento\Config\Model\Config\Structure\Mapper\Factory;
+use Magento\Config\Model\Config\Structure\Mapper\Helper\RelativePathConverter;
+use Magento\Config\Model\Config\Structure\Reader;
 use Magento\Framework\Component\ComponentRegistrarInterface;
+use Magento\Framework\Config\FileResolverInterface;
+use Magento\Framework\Config\ValidationStateInterface;
 use Magento\Framework\DataObject;
 use Magento\Framework\Exception\LocalizedException;
+use Magento\Framework\Filesystem\Directory\ReadFactory;
+use Magento\Framework\Filesystem\DriverPool;
+use Magento\Framework\Module\Dir\Reader as ModuleDirectoryReader;
 use Magento\Framework\Module\Manager;
+use Magento\Framework\ObjectManagerInterface;
+use Magento\Framework\View\TemplateEngine\Xhtml\Compiler;
+use Magento\Framework\View\TemplateEngine\Xhtml\Compiler\Attribute;
+use Magento\Framework\View\TemplateEngine\Xhtml\Compiler\Cdata;
+use Magento\Framework\View\TemplateEngine\Xhtml\Compiler\Comment;
+use Magento\Framework\View\TemplateEngine\Xhtml\Compiler\Text;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -28,6 +47,49 @@ class ProfilesTest extends TestCase
         return new Profiles($registrar);
     }
 
+    private function configStructure(string $root): Structure
+    {
+        $files = [];
+        foreach (glob($root . '/KramKit_*/etc/adminhtml/system.xml') as $file) {
+            $files[$file] = file_get_contents($file);
+        }
+        $resolver = $this->createStub(FileResolverInterface::class);
+        $resolver->method('get')->willReturn($files);
+        $objectManager = $this->createStub(ObjectManagerInterface::class);
+        $objectManager->method('create')->willReturnCallback(
+            static fn (string $class) => match ($class) {
+                Dependencies::class, ExtendsMapper::class => new $class(new RelativePathConverter()),
+                default => new $class(),
+            }
+        );
+        $directories = $this->createStub(ModuleDirectoryReader::class);
+        $directories->method('getModuleDir')->willReturnCallback(
+            static fn ($type, $module) => $root . '/' . $module . '/' . $type
+        );
+        $compiler = new Compiler(new Text([]), new Attribute([]), new Cdata(), new Comment(), [
+            'include' => new IncludeElement($directories, new ReadFactory(new DriverPool())),
+        ]);
+        $reader = new Reader(
+            $resolver,
+            new Converter(new Factory($objectManager)),
+            $this->createStub(SchemaLocator::class),
+            $this->createStub(ValidationStateInterface::class),
+            $compiler
+        );
+        $sections = $reader->read()['config']['system']['sections'];
+        $structure = $this->createStub(Structure::class);
+        $structure->method('getElement')->willReturnCallback(static function (string $path) use ($sections): DataObject {
+            $children = $sections;
+            $element = [];
+            foreach (explode('/', $path) as $part) {
+                $element = $children[$part] ?? [];
+                $children = $element['children'] ?? [];
+            }
+            return new DataObject($element);
+        });
+        return $structure;
+    }
+
     public function testCatalogDistinguishesGuidanceFromConfiguration(): void
     {
         $profiles = $this->profiles();
@@ -38,19 +100,20 @@ class ProfilesTest extends TestCase
         require_once $root . '/KramKit_FreeGift/Model/Assistant/ConfigurationProvider.php';
         $manager = $this->createStub(Manager::class);
         $manager->method('isEnabled')->willReturn(true);
-        $policy = $this->createStub(FieldPolicy::class);
-        $policy->method('permits')->willReturn(true);
+        $policy = new FieldPolicy($this->configStructure($root), $this->createStub(BackendFactory::class));
         $registry = new ProviderRegistry($manager, $policy, $profiles, [
             'KramKit_FreeGift' => new \KramKit\FreeGift\Model\Assistant\ConfigurationProvider(),
         ]);
         self::assertCount(count($catalog), array_unique(array_column($catalog, 'module')));
         self::assertCount(count($catalog), array_unique(array_column($catalog, 'package')));
-        self::assertCount(26, array_filter($catalog, static fn (array $item) => empty($item['guidance_only'])));
+        $configurable = array_filter($catalog, static fn (array $item) => empty($item['guidance_only']));
+        self::assertGreaterThanOrEqual(31, count($configurable));
         foreach ($catalog as $product) {
             $module = $product['module'];
             $package = json_decode(file_get_contents($root . '/' . $module . '/composer.json'), true, 8, JSON_THROW_ON_ERROR);
             self::assertSame($product['package'], $package['name']);
             $found = [];
+            $acl = '';
             foreach (['default', 'websites', 'stores'] as $scope) {
                 try {
                     $definition = $registry->get($module, $scope);
@@ -58,6 +121,7 @@ class ProfilesTest extends TestCase
                     continue;
                 }
                 $found += $definition['fields'];
+                $acl = $definition['acl'];
                 self::assertStringNotContainsString('kramkit_', json_encode($registry->schema($definition['fields'])));
             }
             if (!empty($product['guidance_only'])) {
@@ -65,6 +129,10 @@ class ProfilesTest extends TestCase
                 continue;
             }
             self::assertNotEmpty($found, $module);
+            $aclOwner = explode('::', $acl, 2)[0];
+            $aclXml = simplexml_load_file($root . '/' . $aclOwner . '/etc/acl.xml');
+            self::assertNotFalse($aclXml, $aclOwner);
+            self::assertNotEmpty($aclXml->xpath('//resource[@id="' . $acl . '"]'), $module);
             foreach ($found as $alias => $field) {
                 self::assertSame('boolean', $field['schema']['type']);
                 self::assertArrayNotHasKey($field['path'], $paths, $module);
@@ -84,7 +152,7 @@ class ProfilesTest extends TestCase
                 self::assertSame([], $profiles->suggest($caps, ['catalog_products' => '101-10000'])['changes']);
             }
         }
-        self::assertCount(41, $paths);
+        self::assertGreaterThanOrEqual(49, count($paths));
     }
 
     public function testCatalogAdvicePreservesUnknownAndLockedValues(): void
@@ -94,10 +162,14 @@ class ProfilesTest extends TestCase
             'linked_products' => ['value' => false, 'writable' => false],
             'catalog_search' => ['value' => true, 'writable' => true],
         ]];
+        self::assertTrue($profiles->needsCatalogSize($caps));
         self::assertSame([], $profiles->suggest($caps, [])['changes']);
         self::assertSame([], $profiles->suggest($caps, ['catalog_products' => 'empty'])['changes']);
         self::assertSame([], $profiles->suggest($caps, ['catalog_products' => '1-100'])['changes']);
         self::assertSame(['catalog_search' => false], $profiles->suggest($caps, ['catalog_products' => '10001+'])['changes']);
+        $caps['current']['catalog_search']['writable'] = false;
+        $caps['current']['linked_products']['writable'] = true;
+        self::assertFalse($profiles->needsCatalogSize($caps));
     }
 
     public function testAdapterCannotWriteAnotherAdaptersField(): void

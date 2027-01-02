@@ -14,7 +14,7 @@ The engine compares the settings it used for the recommendation with the locked 
 
 ## Choose an integration
 
-The [product matrix and local profile format](AUTO-CONFIGURATION.md) describe the declarative integration used by 25 products. Use the following PHP extension when you need product-specific decisions or dependencies. Both integrations share the registry, schema, plan lifetime and transaction.
+The [product matrix and local profile format](AUTO-CONFIGURATION.md) describe the declarative integration used by 30 products. Use the following PHP extension when you need product-specific decisions or dependencies. Both integrations share the registry, schema, plan lifetime and transaction.
 
 ## Register a provider
 
