@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.1.2-rc.3 · 2027-01-02
+
+Keep the installed release notes in the four excerpts sent to the Assistant when a synchronized overview also matches the product name. A question in another language can now use the matching setup, release notes and verification instructions without increasing the request size limit.
+
+Test with Core 0.1.2-rc.2 on staging. Refresh the catalog, then ask what changed in an installed module. Compare the answer with the linked guide for that version. Configuration permissions, approvals and stored values are unchanged.
+
 ## 0.1.2-rc.2 · 2027-01-02
 
 - Expand bundled guidance to 76 modules and add-ons. Installed modules can also supply their own local guides. Use matching release notes and verification steps when a synchronized catalog is incomplete.
