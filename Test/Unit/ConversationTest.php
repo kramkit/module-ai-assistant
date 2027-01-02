@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-final class ConversationTest extends TestCase
+class ConversationTest extends TestCase
 {
     private const PAGE = [
         'page' => 'system_config',
@@ -67,7 +67,10 @@ final class ConversationTest extends TestCase
         $knowledge = $this->createStub(Knowledge::class);
         $knowledge->method('lookup')->willReturnCallback(static fn (string $question, string $module) => [
             'module' => str_contains($question, 'Product Feed') ? 'KramKit_ProductFeed' : $module,
-            'items' => [],
+            'items' => $question === 'Free Gift?' ? [
+                ['kind' => 'guide', 'title' => 'Guide', 'text' => "Changes\nNew display options.", 'score' => 4],
+                ['kind' => 'current', 'title' => 'Overview', 'text' => 'General product details.'],
+            ] : [],
         ]);
         $this->conversation = new Conversation(
             $session,
@@ -108,6 +111,11 @@ final class ConversationTest extends TestCase
                 self::assertSame($expected, $locale);
                 $request = json_decode($messages[array_key_last($messages)]['content'], true, 512, JSON_THROW_ON_ERROR);
                 self::assertSame($expected, $request['context']['locale']);
+                [$notes, $summary] = $request['context']['evidence'];
+                self::assertSame('2.0.1', $notes['release']);
+                self::assertSame("Release notes for 2.0.1\nNew display options.", $notes['text']);
+                self::assertArrayNotHasKey('score', $notes);
+                self::assertArrayNotHasKey('release', $summary);
                 self::assertSame('Free Gift?', $request['question']);
                 return '{"decision":"answer","answer":"Product overview.","changes":[]}';
             }

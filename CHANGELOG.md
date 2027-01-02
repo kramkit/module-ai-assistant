@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.1.2-rc.2 · 2027-01-02
+
+- Expand bundled guidance to 76 modules and add-ons. Installed modules can also supply their own local guides. Use matching release notes and verification steps when a synchronized catalog is incomplete.
+- Support 49 reversible settings with current product profiles, including eight new display options across five modules.
+- Check for stale values before showing local recommendations. Skip catalog size queries when a local rule has no use for them.
+
 ## 0.1.2-rc.1
 
 Search offline by product name, Magento module name or Composer package. Local help covers 63 products and add-ons, including 37 with guidance only. Configuration guides require an exact installed version. When a public snapshot omits setup instructions, the Assistant can use a matching bundled guide.

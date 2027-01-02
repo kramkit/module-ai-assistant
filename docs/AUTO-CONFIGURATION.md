@@ -4,6 +4,8 @@
 
 Open **Assistant → Settings** from a KramKit Admin page. Choose the Magento scope in Stores → Configuration before opening the panel. Save native form edits first. The product selector lists installed, enabled products whose fields and permissions match that scope. Each selection starts a new conversation context and leaves the original Admin page open.
 
+After Magento loads a new module or upgrade, open Settings for that product. Assistant checks the profile shipped with the installed version against Magento’s configuration fields before offering changes for review.
+
 1. Choose **Suggest settings locally** for a recommendation without a network request or an AI account. A local recommendation can leave every value unchanged. With an authorized AI route, use **Ask** to explain a goal or revise individual settings instead. For example, “Keep checkout compact and let customers use coupons. Explain the trade-offs.”
 2. Read the rationale, product, scope, effective values and inheritance. To customize the proposal, use the current-value checkboxes and **Review selection**. Each plan covers one product at one scope.
 3. Choose **Apply all changes** once within 15 minutes. The transaction cannot apply an expired plan, a stale snapshot or another user's approval. Reload any open Magento configuration form before saving it again.
@@ -17,6 +19,7 @@ The local [product catalog](../etc/products.json) maps the exact Magento names t
 
 | Product | Scope | Settings available for review |
 | --- | --- | --- |
+| AjaxCart | All | Rating and review count, and previous and next navigation in Quick View |
 | Blog | All | Editor-linked products, related articles on product pages, posts in catalog search, topic-based recommendations |
 | Checkout | All | Coupon and order comment fields |
 | CheckoutInsights | Store view | Explanation of the comparison methodology in the report |
@@ -31,6 +34,8 @@ The local [product catalog](../etc/products.json) maps the exact Magento names t
 | CheckoutQuickPay | All | Next-step guidance for QuickPay methods |
 | CheckoutStripe | All | Next-step guidance for Stripe |
 | CheckoutWorldline | All | Next-step guidance for Worldline methods |
+| CompanyAccounts | Default and website | Save to Company List shortcut on eligible product pages with company purchasing already enabled |
+| ConfigurableProductMatrix | All | Variant SKUs, unavailable variant visibility and visual swatches |
 | ElasticSearch | All | Match count, category paths, submit button and keyboard shortcut |
 | EmailTemplates | Default | Initial editor mode for administrators without a saved personal choice |
 | EuVat | All | Product-page explanation of the existing VAT display mode |
@@ -41,10 +46,12 @@ The local [product catalog](../etc/products.json) maps the exact Magento names t
 | OrderExport | Default | Open starter recipes for eligible editors while preserving direct links |
 | PageSpeedOptimizer | All | Missing image dimensions and asynchronous decoding on eligible images |
 | PdfStudio | Default | Open the Profiles workspace first |
+| ProductReviews | All | Highlights in the unfiltered product discussion when enough ratings are available |
+| RequestQuote | All | Quote action placement on category and search results where quotes are already enabled |
 | SeoSuite | All | Open Graph and X preview metadata |
 | StoreHealth | All* | Compare scan timings with recent history. The Admin dashboard card is default only. |
 
-Checkout 0.6.2 introduces adapter guidance. Each add-on controls only the guidance for its own selected payment methods, under the Checkout section ACL. The adapter packages require Checkout `^0.6.2`. The Assistant checks for the presentation API at runtime. The feature leaves availability, fees, transactions and credentials untouched.
+Checkout introduced adapter guidance in 0.6.2. The current payment adapter manifests accept Checkout `^0.6.2 || ^1.0.0-rc.1`. Assistant checks for the presentation API at runtime. Each payment adapter offers only its own next-step guidance under the Checkout configuration permission.
 
 ## How recommendations are chosen
 
@@ -77,6 +84,6 @@ The two Checkout remaps and seven product-specific boolean validators are indivi
 
 ## KramKit.com
 
-Match guidance to a verified Composer package, Magento module name and installed version. A manually copied module may have an unknown version. Avoid version-specific claims without release evidence. This boundary applies to every product. The 37 guidance-only entries in the bundled catalog have no local configuration profile. The guidance_only marker documents coverage for testing. The catalog identifies products and releases, while local Magento descriptors and permissions control available actions. A catalog entry, release description or AI response cannot add a field or authorize a write. Keep descriptors inside their product releases. The public catalog must never distribute executable configuration instructions.
+Match guidance to a verified Composer package, Magento module name and installed version. A manually copied module may have an unknown version. Avoid version-specific claims without release evidence. The bundled catalog's `guidance_only` marker documents which products offer guidance. Local Magento profiles and permissions determine the available actions. Keep descriptors inside their product releases and run the product matrix when adding or changing a descriptor.
 
 For local verification, dependencies and service limits see [implementation evidence](STATUS.md).

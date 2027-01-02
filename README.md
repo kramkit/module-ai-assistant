@@ -1,22 +1,22 @@
 # KramKit AI Assistant for Magento Admin
 
-> [Guide](https://kramkit.com/extensions/#KramKit_AiAssistant) · [Installation](https://github.com/kramkit/module-ai-assistant/blob/v0.1.2-rc.1/README.md#installation) · [Check compatibility](https://kramkit.com/tools/compatibility/) · [Request a free assessment](https://kramkit.com/assessment/)
+> [Guide](https://kramkit.com/extensions/#KramKit_AiAssistant) · [Installation](https://github.com/kramkit/module-ai-assistant/blob/v0.1.2-rc.2/README.md#installation) · [Check compatibility](https://kramkit.com/tools/compatibility/) · [Request a free assessment](https://kramkit.com/assessment/)
 
-## 0.1.2-rc.1 · Staging release
+## 0.1.2-rc.2 · Staging release
 
 Find setup steps by product, module or package name. Review optional Magento diagnostics and reproduction steps before sending a support request. Update Core and AI Assistant together.
 
 Install both candidates from the Magento project root so Composer uses the matching releases.
 
 ```sh
-composer require kramkit/module-core:0.1.2-rc.1 kramkit/module-ai-assistant:0.1.2-rc.1 --with-dependencies
+composer require kramkit/module-core:0.1.2-rc.2 kramkit/module-ai-assistant:0.1.2-rc.2 --with-dependencies
 ```
 
 Test on a staging copy before production use. Run the normal Magento upgrade, rebuild generated classes and static assets, and clear the affected caches.
 
-This free module adds a compact assistant to KramKit Admin pages and pages with KramKit blocks. It can also run independently. Local search covers 63 products and add-ons. The Assistant supports [41 reversible settings across 26 of them](docs/AUTO-CONFIGURATION.md). The remaining 37 have guidance only. It makes no storefront network requests.
+This free module adds a compact assistant to KramKit Admin pages and pages with KramKit blocks. It can also run independently. The bundled catalog covers 76 modules and add-ons. With the matching product profiles installed, the Assistant supports [49 reversible settings across 31 of them](docs/AUTO-CONFIGURATION.md). The remaining 45 have guidance only. It makes no storefront network requests.
 
-Version [0.1.2-rc.1](CHANGELOG.md) leaves AI questions and notifications off by default. The inventory connection does not grant chat or support access. Enable online features only for authorized installations. Existing operator settings are preserved.
+Version [0.1.2-rc.2](CHANGELOG.md) leaves AI questions and notifications off by default. The inventory connection does not grant chat or support access. Enable online features only for authorized installations. Existing operator settings are preserved.
 
 ## Try the local workflow
 
@@ -24,7 +24,7 @@ Version [0.1.2-rc.1](CHANGELOG.md) leaves AI questions and notifications off by 
 2. Open Stores → Configuration and choose a KramKit section. Select the desired scope and save any pending native form edits before opening Assistant.
 3. Open Settings, choose the product, then select Suggest settings locally. Read the trade-offs and check every proposed change. Alternatively, change specific checkboxes and select Review selection. A preview is valid for 15 minutes.
 4. Select Apply all changes once. Review the actual result, then reload the native form. Use Settings → Recent plans → Undo this plan to restore the previous values and inheritance. A subsequent edit can invalidate a plan.
-5. Try Ask → Search locally without a connection. Use a product name, Magento module name or Composer package. Asking about another product selects its documentation. To change settings, explicitly select that product under Settings. For AI guidance, use [shared AI](docs/PROVIDERS.md#shared-gateway) on an authorized installation after service activation, or choose a [personal provider](docs/PROVIDERS.md). For Free Gift, ask “Optimize these placements for my store. Explain the checkout trade-offs.” If the assistant asks which placements you mean, reply in the same thread. The assistant reads the current settings again before showing a proposal. Check the product, scope, Before and After values, and inheritance. Only **Apply all changes** saves the reviewed plan.
+5. Try Ask → Search locally without a connection. Use a product name, Magento module name or Composer package. Asking about another product selects its documentation. Try “What changed in Blog?” to check the installed release. Setup, verification and change notes require an exact version match. To change settings, explicitly select that product under Settings. For AI guidance, use [shared AI](docs/PROVIDERS.md#shared-gateway) on an authorized installation after service activation, or choose a [personal provider](docs/PROVIDERS.md). For Free Gift, ask “Optimize these placements for my store. Explain the checkout trade-offs.” If the assistant asks which placements you mean, reply in the same thread. The assistant reads the current settings again before showing a proposal. Check the product, scope, Before and After values, and inheritance. Only **Apply all changes** saves the reviewed plan.
 
 ## Shared AI without a provider key
 

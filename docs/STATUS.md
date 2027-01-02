@@ -63,8 +63,14 @@ For the connection page, run this separate test on the disposable developer-mode
 KRAMKIT_ASSISTANT_TEST=disposable php app/code/KramKit/Core/Test/Integration/connection.php 1
 ```
 
+## Development coverage check, 2 January 2027
+
+The bundled catalog covers 76 modules and add-ons. All have setup and verification guidance for a known release. The 75 modules with local release markers have change notes. Luma CSP uses the published guide version and has no release notes in this catalog. An installation with an unknown version receives general information only.
+
+A disposable Magento development copy exercised 39 distinct fields across 21 installed products. Ten additional payment adapter fixtures used their Magento configuration XML. All 49 fields went through preview, confirmation and rollback. The shared gateway test uses the current configurable product set and simulated provider replies. The local catalog test checks module identities and release guidance against sibling sources.
+
 ## Outstanding acceptance
 
 The gateway has no public activation or live model acceptance. A separate service release needs an authorized API host, reviewed private provider accounts and allowances, tested regional eligibility and a controlled model request. Repeat the isolation and quota checks with two independently approved test environments. Verify the catalog and a human support reply with AI disabled when those services are released. Verify a clean Composer installation and upgrade from the real repository. Run the complete Admin flow with a real authorized model and the supported Adobe Commerce matrix before claiming production compatibility.
 
-The available actions are limited to the 41 reviewed settings in the product matrix. Verify end-to-end payments separately with each official connector in its approved test environment. New rule creation, arbitrary entity editing, automated third-party alternative matching, live recommendation delivery and deployment automation are outside this build. A local diagnostic report does not prove a scheduled reindex finished. Verify maintenance on a suitable isolated workload before relying on it.
+The available actions are limited to the 49 reviewed settings in the product matrix. Verify end-to-end payments separately with each official connector in its approved test environment. New rule creation, arbitrary entity editing, automated third-party alternative matching, live recommendation delivery and deployment automation are outside this build. A local diagnostic report does not prove a scheduled reindex finished. Verify maintenance on a suitable isolated workload before relying on it.

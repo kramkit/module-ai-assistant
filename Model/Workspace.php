@@ -48,7 +48,7 @@ class Workspace
             'recommend' => ['offer' => $this->recommendations->offer($page['module'], $this->central->inventory())],
             'select' => $this->select($page, $data['module'] ?? null),
             'search' => $this->knowledge->lookup(
-                $this->safe->input($question),
+                $this->safe->input($question, central: $this->central),
                 $page['module'],
                 $this->central->inventory()
             ),
@@ -113,14 +113,17 @@ class Workspace
         if (!$caps || (!$advisor && !$caps['local'])) {
             throw new LocalizedException(__('Local configuration advice is unavailable for this page.'));
         }
-        $advice = ($advisor ?? $this->profiles)->suggest($caps, $this->profile->build($page, true));
+        $store = $advisor || $this->profiles->needsCatalogSize($caps) ? $this->profile->build($page, true) : [];
+        $advice = ($advisor ?? $this->profiles)->suggest($caps, $store);
         if (!$advice['changes']) {
             return ['answer' => trim($advice['answer'] . "\n"
                 . (string)__('No writable setting needs to change for this recommendation.'))];
         }
         return [
             'answer' => $advice['answer'],
-            'plan' => $this->engine->preview($page['module'], $page['scope'], $page['scope_id'], $advice['changes']),
+            'plan' => $this->engine->preview(
+                $page['module'], $page['scope'], $page['scope_id'], $advice['changes'], $caps
+            ),
         ];
     }
 

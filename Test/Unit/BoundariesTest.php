@@ -15,6 +15,26 @@ use PHPUnit\Framework\TestCase;
 
 class BoundariesTest extends TestCase
 {
+    private const GUIDE_MODULE = 'KramKit_FixtureGuide';
+    private const GUIDE_PACKAGE = 'kramkit/module-fixture-guide';
+
+    private ?string $guideFixtureDirectory = null;
+
+    protected function tearDown(): void
+    {
+        if ($this->guideFixtureDirectory !== null) {
+            $directory = $this->guideFixtureDirectory;
+            $guide = $directory . '/etc/assistant-guide.json';
+            if (is_file($guide)) {
+                unlink($guide);
+            }
+            unlink($directory . '/composer.json');
+            rmdir($directory . '/etc');
+            rmdir($directory);
+        }
+        parent::tearDown();
+    }
+
     public function testChangesAreConstrainedByWritableAliases(): void
     {
         $parser = new Proposal();
@@ -142,7 +162,9 @@ class BoundariesTest extends TestCase
                     'url' => 'https://docs.kramkit.com/old/'],
             ],
         ]);
-        $knowledge = new Knowledge($central, $this->createStub(Reader::class), new SafeText());
+        $reader = $this->createStub(Reader::class);
+        $reader->method('getModuleDir')->willReturn(dirname(__DIR__, 2) . '/etc');
+        $knowledge = new Knowledge($central, $reader, new SafeText());
         $items = $knowledge->search('gift', 'KramKit_Test', ['KramKit_Test' => '2.0.0', 'KramKit_Existing' => null]);
         self::assertSame(['Gift', 'Gift two'], array_column($items, 'title'));
         self::assertNull($items[1]['url']);
@@ -188,19 +210,26 @@ class BoundariesTest extends TestCase
             self::assertArrayHasKey($module, $versions);
             foreach ($versions[$module] as $version => $url) {
                 $installed = [$module => $version];
-                $expected = str_contains($entry['url'], '#') ? $entry['url'] : $entry['url'] . "knowledge/$version/";
-                self::assertSame($expected, $url, $module);
+                if ($url !== null) {
+                    $expected = str_contains($entry['url'], '#') ? $entry['url'] : $entry['url'] . "knowledge/$version/";
+                    self::assertContains($url, [$expected, $entry['url']], $module);
+                    self::assertSame($url, (new SafeText())->link($url), $module);
+                }
                 foreach (['module', 'name', 'package'] as $field) {
                     $query = 'How do I configure ' . $entry[$field] . '?';
                     self::assertSame($query, (new SafeText())->input($query));
                     $lookup = $knowledge->lookup($query, 'KramKit_AiAssistant', $installed);
                     self::assertSame($module, $lookup['module']);
                     $links = array_column($lookup['items'], 'url', 'kind');
+                    self::assertArrayHasKey('current', $links, $module);
+                    self::assertArrayHasKey('guide', $links, $module);
                     self::assertSame($entry['url'], $links['current'], $module);
-                    self::assertSame($expected, $links['guide'], $module);
+                    self::assertSame($url, $links['guide'], $module);
                 }
                 $follow = $knowledge->search('What should I check next?', $module, $installed);
-                self::assertSame($expected, array_column($follow, 'url', 'kind')['guide'], $module);
+                $links = array_column($follow, 'url', 'kind');
+                self::assertArrayHasKey('guide', $links, $module);
+                self::assertSame($url, $links['guide'], $module);
             }
             $query = 'How do I configure ' . $entry['package'] . '?';
             foreach ([null, '999.0.0'] as $other) {
@@ -276,6 +305,198 @@ class BoundariesTest extends TestCase
         $items = $knowledge->search($query, '', [$module => $version]);
         self::assertStringContainsString('Updated setup advice.', $items[0]['text']);
         self::assertCount(1, array_filter($items, static fn ($item) => $item['kind'] === 'guide'));
+    }
+
+    public function testSnapshotOmissionsKeepInstalledGuidesAndNeverReplaceMatchingReleaseNotes(): void
+    {
+        $central = $this->createStub(CentralInterface::class);
+        $reader = $this->createMock(Reader::class);
+        $reader->expects(self::exactly(2))->method('getModuleDir')->willReturn(dirname(__DIR__, 2) . '/etc');
+        $module = 'KramKit_FreeGift';
+        $installed = [$module => '2.2.0'];
+        $empty = ['version' => 4, 'products' => [], 'services' => [], 'documents' => []];
+        $updated = $empty;
+        $updated['version'] = 5;
+        $updated['products'][] = ['module' => $module, 'name' => 'Gift Campaigns', 'summary' => 'Select gifts.'];
+        $updated['documents'] = [
+            ['module' => $module, 'title' => 'Gift Campaigns', 'versions' => ['2.1.0'],
+                'body' => "Changes\nObsolete note."],
+            ['module' => $module, 'title' => 'Gift Campaigns', 'versions' => ['2.2.0'],
+                'body' => "Overview\nCampaigns.\n\nConfiguration\nSelect a placement.\n\nVerification\nCheck a cart."
+                    . "\n\nChanges\nNew placement controls."],
+        ];
+        $central->method('catalog')->willReturn($empty, $updated, $updated);
+        $knowledge = new Knowledge($central, $reader, new SafeText());
+        $labels = $knowledge->productLabels([$module]);
+        self::assertSame('Free Gift', $labels[$module]);
+        $local = $knowledge->lookup('Configure kramkit/module-free-gift', 'KramKit_Blog', $installed);
+        self::assertSame($module, $local['module']);
+        self::assertStringContainsString('Stores → Configuration', $local['items'][0]['text']);
+        $latest = $knowledge->lookup('What changed in Free Gift?', 'KramKit_Core', $installed);
+        self::assertSame($module, $latest['module']);
+        self::assertStringContainsString('New placement controls.', $latest['items'][0]['text']);
+        self::assertStringNotContainsString('Obsolete', implode(' ', array_column($latest['items'], 'text')));
+        self::assertStringContainsString('Check a cart.', $knowledge->search('How do I test it?', $module, $installed)[0]['text']);
+    }
+
+    public function testPartialAddonSnapshotRetainsPublishedSetupAndAddsMissingLocalSections(): void
+    {
+        $reader = $this->createStub(Reader::class);
+        $reader->method('getModuleDir')->willReturn(dirname(__DIR__, 2) . '/etc');
+        $module = 'KramKit_CheckoutStripe';
+        $version = '0.1.0-rc.2';
+        $central = $this->createStub(CentralInterface::class);
+        $central->method('catalog')->willReturn([
+            'version' => 8, 'products' => [], 'services' => [],
+            'documents' => [[
+                'module' => $module, 'versions' => [$version], 'title' => 'Stripe Checkout',
+                'body' => "Configuration\nReview the current sandbox setup.",
+            ]],
+        ]);
+        $knowledge = new Knowledge($central, $reader, new SafeText());
+        $items = $knowledge->search('What changed in Stripe Checkout?', '', [$module => $version]);
+        self::assertStringStartsWith("Changes\n", $items[0]['text']);
+        $evidence = implode("\n", array_column($items, 'text'));
+        self::assertStringContainsString('Review the current sandbox setup.', $evidence);
+        self::assertStringContainsString("Verification\n", $evidence);
+        self::assertSame(1, substr_count($evidence, "Configuration\n"));
+        self::assertCount(4, $items);
+    }
+
+    public function testInstalledGuideMatchesTheVersionAndFillsMissingPublishedSections(): void
+    {
+        $version = '1.2.0';
+        $module = self::GUIDE_MODULE;
+        $directory = $this->guideFixture(json_encode(self::moduleGuide(), JSON_THROW_ON_ERROR));
+        $reader = $this->createMock(Reader::class);
+        $reader->expects(self::exactly(2))->method('getModuleDir')->willReturnCallback(
+            static function (string $type, string $owner) use ($directory, $module): string {
+                if ($type === '') {
+                    self::assertSame($module, $owner);
+                    return $directory;
+                }
+                self::assertSame('KramKit_AiAssistant', $owner);
+                return dirname(__DIR__, 2) . '/etc';
+            }
+        );
+        $older = ['version' => 3, 'products' => [], 'documents' => [], 'services' => []];
+        $newer = $older;
+        $newer['version'] = 4;
+        $newer['documents'][] = [
+            'module' => $module, 'versions' => [$version], 'title' => 'Fixture Guide',
+            'body' => "Configuration\nSelect the published test scope.",
+        ];
+        $central = $this->createStub(CentralInterface::class);
+        $central->method('catalog')->willReturn($older, $older, $older, $older, $newer);
+        $knowledge = new Knowledge($central, $reader, new SafeText());
+        $query = 'How do I configure Fixture Guide?';
+
+        $absent = $knowledge->lookup($query, '', []);
+        self::assertSame('', $absent['module']);
+        self::assertNotContains('Fixture Guide', array_column($absent['items'], 'title'));
+
+        $known = $knowledge->lookup($query, '', [$module => $version]);
+        self::assertSame($module, $known['module']);
+        self::assertContains('current', array_column($known['items'], 'kind'));
+        self::assertContains("Configuration\nSelect a synthetic setting.", array_column($known['items'], 'text'));
+        self::assertSame([null], array_unique(array_column($known['items'], 'url')));
+        self::assertSame([$module => 'Fixture Guide'], $knowledge->productLabels([$module]));
+        foreach ([null, '1.2.1'] as $other) {
+            $lookup = $knowledge->lookup('How do I configure Fixture Alias?', '', [$module => $other]);
+            self::assertSame($module, $lookup['module']);
+            self::assertContains('current', array_column($lookup['items'], 'kind'));
+            self::assertNotContains('guide', array_column($lookup['items'], 'kind'));
+        }
+        $published = $knowledge->lookup($query, '', [$module => $version]);
+        $excerpts = array_column($published['items'], 'text');
+        self::assertContains("Configuration\nSelect the published test scope.", $excerpts);
+        self::assertContains("Verification\nVerify the synthetic setting.", $excerpts);
+        self::assertNotContains("Configuration\nSelect a synthetic setting.", $excerpts);
+    }
+
+    #[DataProvider('invalidInstalledGuideFiles')]
+    public function testAnAbsentOrInvalidInstalledGuideCannotSelectAProduct(?string $contents): void
+    {
+        $directory = $this->guideFixture($contents);
+        $reader = $this->createMock(Reader::class);
+        $reader->expects(self::exactly(2))->method('getModuleDir')->willReturnCallback(
+            static fn (string $type): string => $type === '' ? $directory : dirname(__DIR__, 2) . '/etc'
+        );
+        $central = $this->createStub(CentralInterface::class);
+        $central->method('catalog')->willReturn([
+            'version' => null, 'products' => [], 'documents' => [], 'services' => [],
+        ]);
+        $knowledge = new Knowledge($central, $reader, new SafeText());
+        $module = self::GUIDE_MODULE;
+        $installed = [$module => '1.2.0'];
+        $lookup = $knowledge->lookup('How do I configure Fixture Guide?', '', $installed);
+        self::assertSame('', $lookup['module']);
+        self::assertNotContains('Fixture Guide', array_column($lookup['items'], 'title'));
+        self::assertSame([$module => $module], $knowledge->productLabels([$module]));
+    }
+
+    public static function invalidInstalledGuideFiles(): array
+    {
+        $valid = self::moduleGuide();
+        $cases = [
+            'foreign product' => ['product' => ['module' => 'KramKit_Other']],
+            'foreign package' => ['product' => ['package' => 'kramkit/module-other']],
+            'foreign guide' => ['guides' => [['module' => 'KramKit_Other']]],
+            'embedded link' => ['guides' => [['body' => 'Read [this](https://example.invalid/help).']]],
+            'product link' => ['product' => ['url' => 'https://kramkit.com/']],
+            'guide link' => ['guides' => [['url' => 'https://kramkit.com/']]],
+            'range instead of exact version' => ['guides' => [['versions' => ['^1.2']]]],
+            'wrong alias type' => ['product' => ['aliases' => 'Fixture Alias']],
+        ];
+        $files = ['missing file' => [null], 'malformed JSON' => ['{'], 'oversize file' => [str_repeat(' ', 65537)]];
+        foreach ($cases as $name => $data) {
+            $files[$name] = [json_encode(array_replace_recursive($valid, $data), JSON_THROW_ON_ERROR)];
+        }
+        return $files;
+    }
+
+    private static function moduleGuide(): array
+    {
+        return [
+            'product' => [
+                'module' => self::GUIDE_MODULE, 'package' => self::GUIDE_PACKAGE,
+                'name' => 'Fixture Guide', 'summary' => 'Read synthetic settings.',
+                'aliases' => ['Fixture Alias'], 'url' => null, 'guidance_only' => true,
+            ],
+            'guides' => [[
+                'module' => self::GUIDE_MODULE, 'versions' => ['1.2.0'], 'title' => 'Fixture Guide',
+                'body' => "Configuration\nSelect a synthetic setting.\n\nVerification\nVerify the synthetic setting.",
+                'url' => null,
+            ]],
+        ];
+    }
+
+    private function guideFixture(?string $contents): string
+    {
+        $directory = sys_get_temp_dir() . '/' . bin2hex(random_bytes(8));
+        mkdir($directory . '/etc', 0700, true);
+        $this->guideFixtureDirectory = $directory;
+        file_put_contents(
+            $directory . '/composer.json',
+            json_encode(['name' => self::GUIDE_PACKAGE], JSON_THROW_ON_ERROR)
+        );
+        if ($contents !== null) {
+            file_put_contents($directory . '/etc/assistant-guide.json', $contents);
+        }
+        return $directory;
+    }
+
+    public function testOnlyCompletePublicIdentifiersFromSyncedProductsPassTheLengthCheck(): void
+    {
+        $central = $this->createStub(CentralInterface::class);
+        $module = 'KramKit_ExampleExtendedIntegration';
+        $package = 'kramkit/module-example-extended-integration';
+        $central->method('catalog')->willReturn(['products' => [compact('module', 'package')]]);
+        $safe = new SafeText();
+        self::assertSame($module, $safe->input($module, central: $central));
+        self::assertSame($package, $safe->input($package, central: $central));
+        $this->expectException(LocalizedException::class);
+        $safe->input($module . ' ' . $package . '-extra', central: $central);
     }
 
     public function testLocalCapsCannotBeRaisedByACampaign(): void

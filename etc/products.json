@@ -16,6 +16,25 @@
         "guidance_only": true
     },
     {
+        "module": "KramKit_AdvancedProductOptions",
+        "name": "Advanced Product Options",
+        "summary": "Preview product option rules, scoped prices and batch updates before publishing reviewed revisions.",
+        "package": "kramkit/module-advanced-product-options",
+        "url": "https://kramkit.com/extensions/advanced-product-options/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_AiAssistant",
+        "name": "KramKit AI Assistant",
+        "summary": "Contextual Magento Admin guidance and reviewed, reversible configuration for KramKit products",
+        "package": "kramkit/module-ai-assistant",
+        "url": "https://kramkit.com/extensions/#KramKit_AiAssistant",
+        "guidance_only": true,
+        "aliases": [
+            "AI Assistant"
+        ]
+    },
+    {
         "module": "KramKit_AiCommerceReadiness",
         "name": "AI Commerce Readiness",
         "summary": "Check whether shopping assistants can find the right Magento product, price and availability.",
@@ -24,12 +43,35 @@
         "guidance_only": true
     },
     {
+        "module": "KramKit_AiContent",
+        "name": "AI Content",
+        "summary": "Draft product and category content from verified catalog evidence, with separate review and publication.",
+        "package": "kramkit/module-ai-content",
+        "url": "https://kramkit.com/extensions/ai-content/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_AiContentBlog",
+        "name": "AI Content for Blog",
+        "summary": "Send approved campaign articles to Blog Studio as unpublished drafts and inspect gaps in existing content.",
+        "package": "kramkit/module-ai-content-blog",
+        "url": "https://kramkit.com/extensions/ai-content/#KramKit_AiContentBlog",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_AiContentSeoSuite",
+        "name": "AI Content for SEO Suite",
+        "summary": "Start reviewed product and category metadata changes in AI Content from SEO Suite findings.",
+        "package": "kramkit/module-ai-content-seo-suite",
+        "url": "https://kramkit.com/extensions/ai-content/#KramKit_AiContentSeoSuite",
+        "guidance_only": true
+    },
+    {
         "module": "KramKit_AjaxCart",
         "name": "AJAX Cart & Quick View",
-        "summary": "Preview products and edit the saved cart from listings with optional variant changes and accessory selection.",
+        "summary": "Preview products from listings, edit supported variants in the cart drawer and add compatible recommendations.",
         "package": "kramkit/module-ajax-cart",
-        "url": "https://kramkit.com/extensions/ajax-cart/",
-        "guidance_only": true
+        "url": "https://kramkit.com/extensions/ajax-cart/"
     },
     {
         "module": "KramKit_AutomaticRelatedProducts",
@@ -57,7 +99,7 @@
     {
         "module": "KramKit_CategoryMerchandising",
         "name": "Category Merchandising",
-        "summary": "Review, approve and publish the product order shoppers see in Magento category listings.",
+        "summary": "Preview, approve and publish category product positions and analyze recent sales evidence.",
         "package": "kramkit/module-category-merchandising",
         "url": "https://kramkit.com/extensions/category-merchandising/",
         "guidance_only": true
@@ -110,7 +152,7 @@
     {
         "module": "KramKit_CheckoutInsights",
         "name": "Checkout Insights",
-        "summary": "Optional server-side checkout layout experiments for Magento 2",
+        "summary": "Compare checkout layouts by shopper reviews, payment handoffs and Magento’s recorded paid orders.",
         "package": "kramkit/module-checkout-insights",
         "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutInsights"
     },
@@ -199,16 +241,14 @@
         "name": "Company Accounts",
         "summary": "Manage company teams, cost centers, purchase approvals and budgets in Magento.",
         "package": "kramkit/module-company-accounts",
-        "url": "https://kramkit.com/extensions/company-accounts/",
-        "guidance_only": true
+        "url": "https://kramkit.com/extensions/company-accounts/"
     },
     {
         "module": "KramKit_ConfigurableProductMatrix",
         "name": "Configurable Product Matrix",
         "summary": "Let shoppers select quantities for configurable product variants in a bulk-ordering grid.",
         "package": "kramkit/module-configurable-product-matrix",
-        "url": "https://kramkit.com/extensions/configurable-product-matrix/",
-        "guidance_only": true
+        "url": "https://kramkit.com/extensions/configurable-product-matrix/"
     },
     {
         "module": "KramKit_CookieConsent",
@@ -216,6 +256,14 @@
         "summary": "Manage storefront consent in Magento and verify which services load after shoppers make a choice.",
         "package": "kramkit/module-cookie-consent",
         "url": "https://kramkit.com/extensions/cookie-consent/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_Core",
+        "name": "KramKit Core",
+        "summary": "Store inventory, update assessments and Extensions in Magento Admin",
+        "package": "kramkit/module-core",
+        "url": "https://kramkit.com/extensions/#KramKit_Core",
         "guidance_only": true
     },
     {
@@ -303,11 +351,27 @@
         "url": "https://kramkit.com/extensions/free-gift/"
     },
     {
+        "module": "KramKit_GiftCards",
+        "name": "Gift Cards",
+        "summary": "Issue and redeem digital gift cards with scheduled delivery, printable PDFs and storefront and API checkout.",
+        "package": "kramkit/module-gift-cards",
+        "url": "https://kramkit.com/extensions/gift-cards/",
+        "guidance_only": true
+    },
+    {
         "module": "KramKit_GoogleAnalytics",
         "name": "Google Analytics / GTM",
         "summary": "KramKit Google Analytics / GTM for Magento 2 with GA4 ecommerce, Consent Mode and Measurement Protocol",
         "package": "kramkit/module-google-analytics",
         "url": "https://kramkit.com/extensions/google-analytics/"
+    },
+    {
+        "module": "KramKit_HelpDesk",
+        "name": "Help Desk",
+        "summary": "Manage customer support tickets, department and store assignments, service schedules and email delivery.",
+        "package": "kramkit/module-help-desk",
+        "url": "https://kramkit.com/extensions/help-desk/",
+        "guidance_only": true
     },
     {
         "module": "KramKit_HyvaCompatibilityTools",
@@ -340,6 +404,14 @@
         "guidance_only": true
     },
     {
+        "module": "KramKit_OrderEditor",
+        "name": "Order Editor",
+        "summary": "Preview eligible item, delivery and contact changes on Magento orders and route them for independent approval.",
+        "package": "kramkit/module-order-editor",
+        "url": "https://kramkit.com/extensions/order-editor/",
+        "guidance_only": true
+    },
+    {
         "module": "KramKit_OrderExport",
         "name": "Order Export",
         "summary": "Order Export for Magento with versioned profiles, streaming files and verified delivery history",
@@ -349,7 +421,7 @@
     {
         "module": "KramKit_OrderGrid",
         "name": "Admin Order Grid Enhancements",
-        "summary": "Review partial shipments, dispatch deadlines, tracking gaps, reference lists and team labels in the Admin order grid.",
+        "summary": "Inspect order workflow, partial shipments and dispatch deadlines in the native order grid.",
         "package": "kramkit/module-order-grid",
         "url": "https://kramkit.com/extensions/order-grid/",
         "guidance_only": true
@@ -364,9 +436,31 @@
     {
         "module": "KramKit_PdfStudio",
         "name": "PDF Studio",
-        "summary": "KramKit PDF Studio for scoped, versioned sales, warehouse and catalog documents",
+        "summary": "Design and deliver sales and catalog PDFs with store-specific layouts and optional electronic invoices.",
         "package": "kramkit/module-pdf-studio",
         "url": "https://kramkit.com/extensions/pdf-studio/"
+    },
+    {
+        "module": "KramKit_Peppol",
+        "name": "Peppol E-Invoicing",
+        "summary": "Prepare, validate and review Belgian Peppol invoices and credit memos in a scoped document queue.",
+        "package": "kramkit/module-peppol",
+        "url": "https://kramkit.com/extensions/peppol/",
+        "guidance_only": true,
+        "aliases": [
+            "Peppol"
+        ]
+    },
+    {
+        "module": "KramKit_Preorders",
+        "name": "Preorders & Backorders",
+        "summary": "Set preorder and backorder dispatch windows, allocate incoming stock and review delays and cancellations.",
+        "package": "kramkit/module-preorders",
+        "url": "https://kramkit.com/extensions/preorders/",
+        "guidance_only": true,
+        "aliases": [
+            "Preorders"
+        ]
     },
     {
         "module": "KramKit_ProductAlerts",
@@ -429,8 +523,7 @@
         "name": "Product Reviews & Q&A",
         "summary": "Moderate product questions in Magento and give shoppers relevant answers alongside native reviews.",
         "package": "kramkit/module-product-reviews",
-        "url": "https://kramkit.com/extensions/product-reviews/",
-        "guidance_only": true
+        "url": "https://kramkit.com/extensions/product-reviews/"
     },
     {
         "module": "KramKit_ProfitMarginReports",
@@ -445,8 +538,7 @@
         "name": "Request a Quote",
         "summary": "Manage wholesale quote negotiations, margin approvals, proposal PDFs and conversion to orders.",
         "package": "kramkit/module-request-quote",
-        "url": "https://kramkit.com/extensions/request-quote/",
-        "guidance_only": true
+        "url": "https://kramkit.com/extensions/request-quote/"
     },
     {
         "module": "KramKit_Rma",
@@ -462,6 +554,17 @@
         "summary": "KramKit SEO Suite for Magento 2 storefronts, Hyvä and Luma",
         "package": "kramkit/module-seo-suite",
         "url": "https://kramkit.com/extensions/seo-suite/"
+    },
+    {
+        "module": "KramKit_ShipmentTracking",
+        "name": "Shipment Tracking & Alerts",
+        "summary": "Review package milestones, private tracking and delivery issues with optional carrier integrations.",
+        "package": "kramkit/module-shipment-tracking",
+        "url": "https://kramkit.com/extensions/shipment-tracking/",
+        "guidance_only": true,
+        "aliases": [
+            "Shipment Tracking"
+        ]
     },
     {
         "module": "KramKit_ShippingPaymentRestrictions",
@@ -495,6 +598,17 @@
         "url": "https://kramkit.com/extensions/store-health/",
         "aliases": [
             "Store Health & Diagnostics"
+        ]
+    },
+    {
+        "module": "KramKit_Subscriptions",
+        "name": "Subscriptions & Recurring Orders",
+        "summary": "Manage recurring order schedules, offer customer-reviewed purchases and check renewal health.",
+        "package": "kramkit/module-subscriptions",
+        "url": "https://kramkit.com/extensions/subscriptions/",
+        "guidance_only": true,
+        "aliases": [
+            "Recurring Orders"
         ]
     },
     {

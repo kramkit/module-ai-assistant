@@ -40,6 +40,18 @@ class Profiles
         return $definition;
     }
 
+    public function needsCatalogSize(array $capabilities): bool
+    {
+        $profile = $this->read($capabilities['module']);
+        foreach ($capabilities['current'] as $alias => $current) {
+            $rule = $profile['fields'][$alias] ?? [];
+            if ($current['writable'] && (isset($rule['small_value']) || isset($rule['large_value']))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public function suggest(array $capabilities, array $store): array
     {
         $profile = $this->read($capabilities['module']);
