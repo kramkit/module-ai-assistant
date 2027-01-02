@@ -18,7 +18,7 @@ if (PHP_SAPI !== 'cli' || getenv('KRAMKIT_ASSISTANT_TEST') !== 'disposable' || !
 // The provider packages stay uninstalled. Merge their real Admin XML only into a private structure.
 $roots = [];
 $xml = [];
-foreach ($catalog as $entry) {
+foreach ($configurable as $entry) {
     $module = $entry['module'];
     if (!str_starts_with($module, 'KramKit_Checkout') || $module === 'KramKit_CheckoutInsights') {
         continue;

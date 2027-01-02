@@ -5,7 +5,8 @@
             "2.2.0"
         ],
         "title": "Create and test a gift campaign",
-        "body": "Open Marketing → Promotions → Free Gift Campaigns. Choose a starting offer, select eligible products and simulate a basket before enabling the campaign. New installations have no campaigns. Paid add-ons require an explicit shopper choice."
+        "body": "Open Marketing → Promotions → Free Gift Campaigns. Choose a starting offer, select eligible products and simulate a basket before enabling the campaign. New installations have no campaigns. Paid add-ons require an explicit shopper choice.",
+        "url": "https://kramkit.com/extensions/free-gift/knowledge/2.2.0/"
     },
     {
         "module": "KramKit_FreeGift",
@@ -13,7 +14,8 @@
             "2.2.0"
         ],
         "title": "Choose where shoppers see gift offers",
-        "body": "Use Stores → Configuration → Sales → KramKit Free Gift. The shortcut, product preview, category banners, cart picker and checkout picker can vary by website or store view. Campaign rules and the master switch remain separate. With no cart picker, shoppers may depend on checkout for their reward choice."
+        "body": "Use Stores → Configuration → Sales → KramKit Free Gift. The shortcut, product preview, category banners, cart picker and checkout picker can vary by website or store view. Campaign rules and the master switch remain separate. With no cart picker, shoppers may depend on checkout for their reward choice.",
+        "url": "https://kramkit.com/extensions/free-gift/knowledge/2.2.0/"
     },
     {
         "module": "KramKit_FreeGift",
@@ -21,6 +23,638 @@
             "2.2.0"
         ],
         "title": "Represent a free gift on a sales document",
-        "body": "In a free campaign, keep Zero unit price or choose a regular price with a 100% discount. The representation follows the reward through checkout, orders, invoices and credit memos. Review the effect with a test order."
+        "body": "In a free campaign, keep Zero unit price or choose a regular price with a 100% discount. The representation follows the reward through checkout, orders, invoices and credit memos. Review the effect with a test order.",
+        "url": "https://kramkit.com/extensions/free-gift/knowledge/2.2.0/"
+    },
+    {
+        "module": "KramKit_AbandonedCartRecovery",
+        "versions": [
+            "1.1.0-rc.3"
+        ],
+        "title": "Abandoned Cart Recovery configuration",
+        "body": "Open Stores → Configuration → KramKit → Abandoned Cart Recovery and select the intended store view. Start in Preview, review the delay and suppression decisions, then configure consent, templates, budgets and providers before enabling live delivery. Reminders, campaigns and optional channels have separate controls.",
+        "url": "https://kramkit.com/extensions/abandoned-cart-recovery/knowledge/1.1.0-rc.3/"
+    },
+    {
+        "module": "KramKit_AdminActivityLog",
+        "versions": [
+            "1.3.0"
+        ],
+        "title": "Admin Activity Log configuration",
+        "body": "Open Stores → Configuration → Advanced → Admin Activity Log. Detection initially runs without inbox recipients. Network address capture, forwarding, automatic event deletion and shipping correction guards are opt-in. Assign the smallest set of permissions needed. Journal access covers all websites and store views. Access to personal details, findings exports, sessions and correction decisions is separate.",
+        "url": "https://kramkit.com/extensions/admin-activity-log/knowledge/1.3.0/"
+    },
+    {
+        "module": "KramKit_AiCommerceReadiness",
+        "versions": [
+            "1.0.0-rc.5"
+        ],
+        "title": "AI Commerce Readiness configuration",
+        "body": "Review the store view under Stores → Configuration → KramKit → AI Commerce Readiness. Compare guest availability, selected variants and prices with the public storefront before relying on the audit.",
+        "url": "https://kramkit.com/extensions/ai-commerce-readiness/knowledge/1.0.0-rc.5/"
+    },
+    {
+        "module": "KramKit_AjaxCart",
+        "versions": [
+            "1.3.0-rc.1"
+        ],
+        "title": "AJAX Cart & Quick View configuration",
+        "body": "Grant AJAX Cart and Quick View Settings. Open Stores → Configuration → KramKit → AJAX Cart & Quick View for one test store view. The module starts disabled. Enable Quick View first, then add-to-cart and the drawer after testing. Recommendations and direct recommendation purchases need separate configuration; direct purchases and ratings default off. Reuse this page’s installation assessment and support links for setup help.",
+        "url": "https://kramkit.com/extensions/ajax-cart/knowledge/1.3.0-rc.1/"
+    },
+    {
+        "module": "KramKit_AutomaticRelatedProducts",
+        "versions": [
+            "0.7.0-beta.8"
+        ],
+        "title": "Automatic Related Products configuration",
+        "body": "Start with storefront display disabled. Keep category, product, price and inventory indexes current. Review store rules, SKU exclusions, native links and theme placement before enabling recommendations. Cart display, quick add and purchase ranking are separate options.",
+        "url": "https://kramkit.com/extensions/automatic-related-products/knowledge/0.7.0-beta.8/"
+    },
+    {
+        "module": "KramKit_Blog",
+        "versions": [
+            "1.3.1"
+        ],
+        "title": "Blog configuration",
+        "body": "Under Stores → Configuration → General → KramKit Blog choose the store view and URL key. The storefront starts disabled. Grant editorial permissions before enabling it.",
+        "url": "https://kramkit.com/extensions/blog/knowledge/1.3.1/"
+    },
+    {
+        "module": "KramKit_CatalogPermissions",
+        "versions": [
+            "2.0.3"
+        ],
+        "title": "B2B Catalog Permissions configuration",
+        "body": "Review which active rule wins for each audience. Use the comparison to check conflicting outcomes and keep a revision for recovery.",
+        "url": "https://kramkit.com/extensions/catalog-permissions/knowledge/2.0.3/"
+    },
+    {
+        "module": "KramKit_CategoryMerchandising",
+        "versions": [
+            "1.0.0-rc.1"
+        ],
+        "title": "Category Merchandising configuration",
+        "body": "Assign separate permissions for previews, drafts and publication. Preview a specific store view and review the global position scope before publishing. After publication, check the Category Products and Catalog Search indexers and the relevant full-page cache.",
+        "url": "https://kramkit.com/extensions/category-merchandising/knowledge/1.0.0-rc.1/"
+    },
+    {
+        "module": "KramKit_Checkout",
+        "versions": [
+            "0.6.2"
+        ],
+        "title": "Checkout configuration",
+        "body": "Under Stores → Configuration → Sales → KramKit Checkout, select a store view, enable it and check Readiness. Use the scope to set the layout, supported payment selection, delivery defaults and optional address fields. Configure underlying carriers and payments in Magento. Run php bin/magento kramkit:checkout:status --store=default --payments --check, substituting your store code.",
+        "url": "https://kramkit.com/extensions/checkout/knowledge/0.6.2/"
+    },
+    {
+        "module": "KramKit_CheckoutAdobePayments",
+        "versions": [
+            "0.1.0-rc.1"
+        ],
+        "title": "Adobe Payment Services configuration",
+        "body": "Connect PayPal for this store through Adobe Payment Services. Use HTTPS and synchronous order placement for the separate approval page.",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutAdobePayments"
+    },
+    {
+        "module": "KramKit_CheckoutAdyen",
+        "versions": [
+            "0.1.0-rc.1"
+        ],
+        "title": "Adyen configuration",
+        "body": "Configure allowed origins and the Adyen webhook. Test card authentication and each enabled redirect method separately.",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutAdyen"
+    },
+    {
+        "module": "KramKit_CheckoutBraintree",
+        "versions": [
+            "0.1.0-rc.1"
+        ],
+        "title": "Braintree configuration",
+        "body": "Allow Braintree Credit Card. Use HTTPS, keep the native content security policy and test Hosted Fields in the sandbox.",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutBraintree"
+    },
+    {
+        "module": "KramKit_CheckoutFields",
+        "versions": [
+            "2.0.0"
+        ],
+        "title": "Checkout Fields & Order Attributes configuration",
+        "body": "Open Stores → Configuration → Sales → KramKit Checkout Fields and select the configuration scope. The form starts disabled. Add questions to shipping or payment, arrange them by dragging or using the keyboard, and preview conditions using sample cart details. You can combine several rules, such as a destination country and a product category.",
+        "url": "https://kramkit.com/extensions/checkout-fields/knowledge/2.0.0/"
+    },
+    {
+        "module": "KramKit_CheckoutInsights",
+        "versions": [
+            "0.1.0"
+        ],
+        "title": "Checkout Insights configuration",
+        "body": "Choose a store view, an alternate layout and an experiment code. Enable collection only after checking both layouts.",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutInsights"
+    },
+    {
+        "module": "KramKit_CheckoutMollie",
+        "versions": [
+            "0.1.0-rc.1"
+        ],
+        "title": "Mollie configuration",
+        "body": "Enable the methods in Mollie for this store view. Turn off Mollie Components for hosted cards.",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutMollie"
+    },
+    {
+        "module": "KramKit_CheckoutMultiSafepay",
+        "versions": [
+            "0.1.0-rc.1"
+        ],
+        "title": "MultiSafepay configuration",
+        "body": "Activate each hosted method in both MultiSafepay and Magento. Verify the redirect, return and cancellation.",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutMultiSafepay"
+    },
+    {
+        "module": "KramKit_CheckoutPayNL",
+        "versions": [
+            "0.1.0-rc.1"
+        ],
+        "title": "PAY. configuration",
+        "body": "Match the sales location to the store. For MetJeBank, turn off the Magento bank picker so selection happens after redirect.",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutPayNL"
+    },
+    {
+        "module": "KramKit_CheckoutPayplug",
+        "versions": [
+            "0.1.0-rc.1"
+        ],
+        "title": "Payplug configuration",
+        "body": "Choose the redirect page in Payplug. Allow the same methods for this store view in Checkout.",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutPayplug"
+    },
+    {
+        "module": "KramKit_CheckoutPaytrail",
+        "versions": [
+            "0.1.0-rc.1"
+        ],
+        "title": "Paytrail configuration",
+        "body": "Enable payment method selection on a separate page. The shopper chooses a bank or card on Paytrail.",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutPaytrail"
+    },
+    {
+        "module": "KramKit_CheckoutQuickPay",
+        "versions": [
+            "0.1.0-rc.1"
+        ],
+        "title": "QuickPay configuration",
+        "body": "Enable methods in QuickPay first. Allow only those covered by your merchant agreement in Checkout.",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutQuickPay"
+    },
+    {
+        "module": "KramKit_CheckoutStripe",
+        "versions": [
+            "0.1.0-rc.1"
+        ],
+        "title": "Stripe Checkout configuration",
+        "body": "Choose redirect to Stripe Checkout for one-time purchases. Verify the return and webhook in test mode.",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutStripe"
+    },
+    {
+        "module": "KramKit_CheckoutWorldline",
+        "versions": [
+            "0.1.0-rc.1"
+        ],
+        "title": "Worldline configuration",
+        "body": "Enable Hosted Checkout and configure webhooks for this store. Turn off Vault for the hosted flow.",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutWorldline"
+    },
+    {
+        "module": "KramKit_CompanyAccounts",
+        "versions": [
+            "1.0.0-rc.1"
+        ],
+        "title": "Company Accounts configuration",
+        "body": "Check website scope under Stores → Configuration → Customers → Company Accounts. Grant company review and ownership recovery separately under System → Permissions → User Roles.",
+        "url": "https://kramkit.com/extensions/company-accounts/knowledge/1.0.0-rc.1/"
+    },
+    {
+        "module": "KramKit_ConfigurableProductMatrix",
+        "versions": [
+            "1.0.0-rc.1"
+        ],
+        "title": "Configurable Product Matrix configuration",
+        "body": "In Stores → Configuration → Catalog → KramKit Configurable Product Matrix, choose a test store view and limit Allowed Parent SKUs to one configurable product. Check the available variants before widening the selection.",
+        "url": "https://kramkit.com/extensions/configurable-product-matrix/knowledge/1.0.0-rc.1/"
+    },
+    {
+        "module": "KramKit_CookieConsent",
+        "versions": [
+            "1.1.0-rc.2"
+        ],
+        "title": "Cookie Consent configuration",
+        "body": "Open Stores → KramKit → Cookie Consent and inspect publication status for the intended store view. Review markets, company details and the privacy link under Stores → Configuration → KramKit → Cookie Consent.",
+        "url": "https://kramkit.com/extensions/cookie-consent/knowledge/1.1.0-rc.2/"
+    },
+    {
+        "module": "KramKit_CronQueueManager",
+        "versions": [
+            "1.1.0-rc.1"
+        ],
+        "title": "Cron & Queue Manager configuration",
+        "body": "Grant View background activity for all stores to authorized operators. Open System → Tools → Cron & Queue Manager and review Needs attention. Check job history in UTC and verify the worker and queue transport before considering recovery. Recovery requires separate authorization.",
+        "url": "https://kramkit.com/extensions/cron-queue-manager/knowledge/1.1.0-rc.1/"
+    },
+    {
+        "module": "KramKit_CronQueueManager",
+        "versions": [
+            "1.1.0"
+        ],
+        "title": "Cron & Queue Manager configuration",
+        "body": "Grant View background activity for all stores to authorized operators. Open System → Tools → Cron & Queue Manager and review Needs attention. Check job history in UTC and verify the worker and queue transport before considering recovery. Recovery requires separate authorization.",
+        "url": "https://kramkit.com/extensions/cron-queue-manager/knowledge/1.1.0/"
+    },
+    {
+        "module": "KramKit_CustomerApproval",
+        "versions": [
+            "1.0.0-rc.1"
+        ],
+        "title": "Customer Registration & Approval configuration",
+        "body": "Open Stores → Configuration → Customers → Customer Approval. Check registration review, automatic approvals and notifications separately. Test cron and mail delivery with a private test mailbox.",
+        "url": "https://kramkit.com/extensions/customer-approval/knowledge/1.0.0-rc.1/"
+    },
+    {
+        "module": "KramKit_CustomerSpecificPricing",
+        "versions": [
+            "1.0.0-rc.2"
+        ],
+        "title": "Customer-Specific Pricing configuration",
+        "body": "Pricing starts disabled. In Stores → Configuration → Catalog → Customer-Specific Pricing, enable Apply Customer Prices for the intended scope. My Prices and Quick Order have separate controls.",
+        "url": "https://kramkit.com/extensions/customer-specific-pricing/knowledge/1.0.0-rc.2/"
+    },
+    {
+        "module": "KramKit_DeliveryDate",
+        "versions": [
+            "1.0.0"
+        ],
+        "title": "Delivery Date configuration",
+        "body": "Open Stores → Configuration → Sales → KramKit Delivery Date and select a store view. Start with one shipping method and optional dates. Choose the open weekdays, preparation time, capacity and delivery windows. Leave the windows blank for date-only delivery.",
+        "url": "https://kramkit.com/extensions/delivery-date/knowledge/1.0.0/"
+    },
+    {
+        "module": "KramKit_ElasticSearch",
+        "versions": [
+            "1.2.1-rc.1"
+        ],
+        "title": "Search Studio configuration",
+        "body": "Review each store view under Stores → Configuration → Catalog → KramKit Search Studio. Ranking and instant search start enabled. Analytics and browser history start disabled.\n\nCompare a frequent phrase, a difficult SKU and a query with no results. Rebuild the index after changing the product identifier attributes. Keep the existing engine and index prefix.",
+        "url": "https://kramkit.com/extensions/search-studio/knowledge/1.2.1-rc.1/"
+    },
+    {
+        "module": "KramKit_EmailTemplates",
+        "versions": [
+            "2.2.0"
+        ],
+        "title": "Email Studio configuration",
+        "body": "Grant trusted roles appropriate permissions. Configure cron for approved schedules. Delivery logging, tracking, resends and provider callbacks start disabled.\n\nCheck the event separately for guests and registered shoppers. Confirm the subject, inbox preview and inherited store scope. Keep the scheduling account active with permissions to edit, schedule and publish.",
+        "url": "https://kramkit.com/extensions/email-studio/knowledge/2.2.0/"
+    },
+    {
+        "module": "KramKit_EuPriceHistory",
+        "versions": [
+            "1.5.0"
+        ],
+        "title": "EU Price History configuration",
+        "body": "At Stores → Configuration → KramKit → EU Price History, verify the public destination and store scope. Leave automatic capture and shopper output off until reviewed. Import actual historical prices separately by currency. Use different author and reviewer accounts. Opt in to signed-in group offers separately. The existing free assessment link on this page can request installation help; Explore Magento services opens the service directory.",
+        "url": "https://kramkit.com/extensions/eu-price-history/knowledge/1.5.0/"
+    },
+    {
+        "module": "KramKit_EuProductSafety",
+        "versions": [
+            "1.3.0-rc.1"
+        ],
+        "title": "EU Product Safety configuration",
+        "body": "Enable Show Published Safety Information for the intended store view. Review separate view, edit and publish permissions, then check product data and publish the reviewed revision. Verify the product page in the intended theme and store view.",
+        "url": "https://kramkit.com/extensions/eu-product-safety/knowledge/1.3.0-rc.1/"
+    },
+    {
+        "module": "KramKit_EuProductSafety",
+        "versions": [
+            "1.3.0"
+        ],
+        "title": "EU Product Safety configuration",
+        "body": "Open Catalog → EU Product Safety. Create a profile for one store view and publish a reviewed revision. Enable Show Published Safety Information under Stores → Configuration → KramKit → EU Product Safety for that view. Check the product page and Catalog → Safety Coverage.",
+        "url": "https://kramkit.com/extensions/eu-product-safety/knowledge/1.3.0/"
+    },
+    {
+        "module": "KramKit_EuProductSafetyFeed",
+        "versions": [
+            "1.3.0-rc.1",
+            "1.3.0"
+        ],
+        "title": "EU Product Safety Feed Adapter configuration",
+        "body": "Install the adapter after Magento has a default website, EU Product Safety ^1.3 and Product Feed ^2.6. Set up a named connection and an approved mapping for the intended seller, store and offer. Review the published safety revision and mapping before any seller-side action.",
+        "url": "https://kramkit.com/extensions/eu-product-safety/#KramKit_EuProductSafetyFeed"
+    },
+    {
+        "module": "KramKit_EuVat",
+        "versions": [
+            "1.2.4"
+        ],
+        "title": "EU VAT configuration",
+        "body": "Under Stores → Configuration → Sales → KramKit EU VAT, choose the store view, set the dispatch country and choose the registration source for physical carts. Virtual carts use billing. Review the keep-native groups and explicit class mappings before enabling dynamic class selection. Grant VAT Desk, lookup, provisioning and export permissions separately.",
+        "url": "https://kramkit.com/extensions/eu-vat/knowledge/1.2.4/"
+    },
+    {
+        "module": "KramKit_FreeGift",
+        "versions": [
+            "2.2.0"
+        ],
+        "title": "Free Gift configuration",
+        "body": "In Stores → Configuration → Sales → KramKit Free Gift, select the store view and check the campaign switch and placements. Grant campaign management and configuration permissions separately. New installations contain no campaigns.",
+        "url": "https://kramkit.com/extensions/free-gift/knowledge/2.2.0/"
+    },
+    {
+        "module": "KramKit_GoogleAnalytics",
+        "versions": [
+            "0.4.1"
+        ],
+        "title": "Google Analytics / GTM configuration",
+        "body": "Open Stores → Configuration → KramKit → KramKit Google Analytics / GTM. Keep simulations enabled and advertising adapters off during local inspection.\n\nSelect the consent source under Connect. Inspect the effective route, enabled events and queue for your store view. Replace default with its store code.\n\nphp bin/magento kramkit:ga:inspect --store=default",
+        "url": "https://kramkit.com/extensions/google-analytics/knowledge/0.4.1/"
+    },
+    {
+        "module": "KramKit_HyvaCompatibilityTools",
+        "versions": [
+            "1.0.0-rc.1"
+        ],
+        "title": "Hyvä Compatibility Tools configuration",
+        "body": "Open System → Tools → Hyvä Compatibility Review. Grant readers access to saved reports and acceptance history separately from acceptance permissions. Compare the store view with a reviewed baseline.",
+        "url": "https://kramkit.com/extensions/hyva-compatibility-tools/knowledge/1.0.0-rc.1/"
+    },
+    {
+        "module": "KramKit_LayerNavigation",
+        "versions": [
+            "1.0.0-rc.1"
+        ],
+        "title": "Improved Layered Navigation configuration",
+        "body": "Use the navigation settings to order filters and control filter shortcuts. Usage reporting and daily filter ordering are optional and start disabled.",
+        "url": "https://kramkit.com/extensions/layered-navigation/knowledge/1.0.0-rc.1/"
+    },
+    {
+        "module": "KramKit_LumaCsp",
+        "versions": [
+            "1.0.0-rc.1"
+        ],
+        "title": "Luma CSP configuration",
+        "body": "Enable alongside Layered Navigation for strict Luma listings. Verify filters, prices and the minicart with a warm cache.",
+        "url": "https://kramkit.com/extensions/layered-navigation/#KramKit_LumaCsp"
+    },
+    {
+        "module": "KramKit_MsiInventoryDiagnostics",
+        "versions": [
+            "1.0.0-rc.1"
+        ],
+        "title": "MSI Inventory Diagnostics configuration",
+        "body": "Open Stores → Inventory → MSI Inventory Diagnostics. Select the website, enter the SKU and requested quantity, then run a diagnosis. Compare the same request on another website before changing source assignments.",
+        "url": "https://kramkit.com/extensions/msi-inventory-diagnostics/knowledge/1.0.0-rc.1/"
+    },
+    {
+        "module": "KramKit_OrderExport",
+        "versions": [
+            "1.3.0"
+        ],
+        "title": "Order Export configuration",
+        "body": "Use a saved store scope and recipient-specific mapping. Filter invoice dates explicitly for an invoice journal. The rolling window uses order creation time. Configure external destinations on the server. Keep post-delivery actions off until the recipient and recovery flow are validated.",
+        "url": "https://kramkit.com/extensions/order-export/knowledge/1.3.0/"
+    },
+    {
+        "module": "KramKit_OrderGrid",
+        "versions": [
+            "1.1.0-rc.1"
+        ],
+        "title": "Admin Order Grid Enhancements configuration",
+        "body": "Stores → Configuration → Sales → Admin Order Grid Enhancements controls the global switch, store-level deadlines and shared views. Enable Enhanced Columns defaults to Yes. The default deadline is 24 elapsed hours. The optional working calendar uses the store timezone, local cutoff, ship-by time, working weekdays and holidays.",
+        "url": "https://kramkit.com/extensions/order-grid/knowledge/1.1.0-rc.1/"
+    },
+    {
+        "module": "KramKit_PageSpeedOptimizer",
+        "versions": [
+            "2.1.0"
+        ],
+        "title": "Page Speed Optimizer configuration",
+        "body": "Use Stores → Configuration → KramKit → KramKit Page Speed Optimizer for inherited settings and the workspace for store-view revisions. Check the hero image and theme loading intent before changing eager limits. Assign configuration, media preparation and local report import separately. Google requests and real-user measurement have their own optional controls.",
+        "url": "https://kramkit.com/extensions/page-speed-optimizer/knowledge/2.1.0/"
+    },
+    {
+        "module": "KramKit_PdfStudio",
+        "versions": [
+            "0.6.0"
+        ],
+        "title": "PDF Studio configuration",
+        "body": "Set layout and routing for the target store view. Enable delivery channels only after document previews. For electronic invoices, configure seller identity, payment mappings and zero-rate treatment under Stores → Configuration → Sales → KramKit PDF Studio → Electronic invoices. Confirm recipient requirements before turning on automation.",
+        "url": "https://kramkit.com/extensions/pdf-studio/knowledge/0.6.0/"
+    },
+    {
+        "module": "KramKit_ProductAlerts",
+        "versions": [
+            "1.0.1-rc.1"
+        ],
+        "title": "Back in Stock & Price Alerts configuration",
+        "body": "Open Stores → Configuration → KramKit → Back in Stock & Price Alerts. Select the store view, enable stock alerts, price alerts or both, and choose confirmation and notification templates. Check inventory, indexers, cron, HTTPS, sender identity and website sending limits; review native alert cutover before overlapping channels.",
+        "url": "https://kramkit.com/extensions/product-alerts/knowledge/1.0.1-rc.1/"
+    },
+    {
+        "module": "KramKit_ProductAlerts",
+        "versions": [
+            "1.0.1"
+        ],
+        "title": "Back in Stock & Price Alerts configuration",
+        "body": "Open Stores → Configuration → KramKit → Back in Stock & Price Alerts. Select the store view, enable stock alerts, price alerts or both, and choose confirmation and notification templates. Check inventory, indexers, cron, HTTPS, sender identity and website sending limits; review native alert cutover before overlapping channels.",
+        "url": "https://kramkit.com/extensions/product-alerts/knowledge/1.0.1/"
+    },
+    {
+        "module": "KramKit_ProductAttachments",
+        "versions": [
+            "1.0.0-rc.2"
+        ],
+        "title": "Product Attachments configuration",
+        "body": "Open Catalog → Product Attachments → Add Attachment. Choose the intended audience and check document access before enabling Product Documents under Stores → Configuration → Catalog → Product Attachments.",
+        "url": "https://kramkit.com/extensions/product-attachments/knowledge/1.0.0-rc.2/"
+    },
+    {
+        "module": "KramKit_ProductFeed",
+        "versions": [
+            "2.6.0"
+        ],
+        "title": "Product Feed & Catalog Audit configuration",
+        "body": "Set output format, coverage checks and publication approval. Add remote delivery credentials only after the local file meets the destination’s requirements.",
+        "url": "https://kramkit.com/extensions/product-feed/knowledge/2.6.0/"
+    },
+    {
+        "module": "KramKit_ProductGrid",
+        "versions": [
+            "1.0.0-rc.2"
+        ],
+        "title": "Product Grid & Bulk Editor configuration",
+        "body": "In Catalog → Products, select the rows and choose Bulk edit with preview. Alternatively, open Catalog → Product Bulk Editor and enter one exact SKU per line. Review the store scope, exclusions and proposed values before applying. Check Catalog → Bulk Edit History and the storefront.",
+        "url": "https://kramkit.com/extensions/product-grid/knowledge/1.0.0-rc.2/"
+    },
+    {
+        "module": "KramKit_ProductGrid",
+        "versions": [
+            "1.0.0"
+        ],
+        "title": "Product Grid & Bulk Editor configuration",
+        "body": "In Catalog → Products, select the rows and choose Bulk edit with preview. Alternatively, open Catalog → Product Bulk Editor and enter one exact SKU per line. Review the store scope, exclusions and proposed values before applying. Check Catalog → Bulk Edit History and the storefront.",
+        "url": "https://kramkit.com/extensions/product-grid/knowledge/1.0.0/"
+    },
+    {
+        "module": "KramKit_ProductImport",
+        "versions": [
+            "4.0.0"
+        ],
+        "title": "Product Import & Stock Sync configuration",
+        "body": "Use separate profiles for different suppliers or workflows. Set price limits, inventory sources and approval roles before configuring schedules.",
+        "url": "https://kramkit.com/extensions/product-import/knowledge/4.0.0/"
+    },
+    {
+        "module": "KramKit_ProductLabels",
+        "versions": [
+            "1.0.0-rc.8"
+        ],
+        "title": "Product Labels configuration",
+        "body": "Open Stores → Configuration → Catalog → Product Labels → Campaigns for the test store view. Create a rule under Marketing → Product Labels and check its placement while switching variants.",
+        "url": "https://kramkit.com/extensions/product-labels/knowledge/1.0.0-rc.8/"
+    },
+    {
+        "module": "KramKit_ProductLabelsInsights",
+        "versions": [
+            "1.0.0-rc.8"
+        ],
+        "title": "Product Labels Insights configuration",
+        "body": "Review the settings under Stores → Configuration → Catalog → Product Labels → Label Insights. Select the authorized store view under Marketing → Label Insights. Check consent and cron before collecting observations.",
+        "url": "https://kramkit.com/extensions/product-labels/#KramKit_ProductLabelsInsights"
+    },
+    {
+        "module": "KramKit_ProductReviews",
+        "versions": [
+            "1.3.0-rc.1"
+        ],
+        "title": "Product Reviews & Q&A configuration",
+        "body": "Grant question moderation and publication separately. Keep guest submissions off until the store accepts them. Review store restrictions, team routing and local support hours before distributing the queue. Magento continues to own review approvals and ratings.",
+        "url": "https://kramkit.com/extensions/product-reviews/knowledge/1.3.0-rc.1/"
+    },
+    {
+        "module": "KramKit_ProductReviews",
+        "versions": [
+            "1.3.0"
+        ],
+        "title": "Product Reviews & Q&A configuration",
+        "body": "Open Stores → Configuration → KramKit → Product Reviews & Q&A and select a test store. Enable Product Reviews & Q&A. Keep guest submissions off until approved. Check Marketing → Product Questions and Marketing → Review Moderation with the appropriate permissions.",
+        "url": "https://kramkit.com/extensions/product-reviews/knowledge/1.3.0/"
+    },
+    {
+        "module": "KramKit_ProfitMarginReports",
+        "versions": [
+            "1.0.0-rc.1"
+        ],
+        "title": "Profit & Margin Reports configuration",
+        "body": "Grant report, cost entry, approval and export permissions separately. EasyPost, Shippo, Stripe, PayPal, Google Ads and Meta Ads connections start disabled. Keep credentials in deployment configuration. Use kramkit:profit:check-api with an independent CSV for one closed provider day. Its four columns are day, currency, amount and external_id. The command reads the provider and compares supported transactions without writing costs, checkpoints or approvals.",
+        "url": "https://kramkit.com/extensions/profit-margin-reports/knowledge/1.0.0-rc.1/"
+    },
+    {
+        "module": "KramKit_RequestQuote",
+        "versions": [
+            "1.0.3-rc.1"
+        ],
+        "title": "Request a Quote configuration",
+        "body": "Open Stores → Configuration → Sales → Request a Quote in the intended store view. Check the feature and notification switches separately. Grant View Quote Requests to staff who need inbox access.",
+        "url": "https://kramkit.com/extensions/request-quote/knowledge/1.0.3-rc.1/"
+    },
+    {
+        "module": "KramKit_Rma",
+        "versions": [
+            "3.0.0-beta.5"
+        ],
+        "title": "Returns and RMA configuration",
+        "body": "Review the Sales → Operations permissions under System → Permissions → User Roles. Separate receiving parcels from managing return requests and check the applicable store restrictions.",
+        "url": "https://kramkit.com/extensions/rma/knowledge/3.0.0-beta.5/"
+    },
+    {
+        "module": "KramKit_SeoSuite",
+        "versions": [
+            "1.0.0-rc.1"
+        ],
+        "title": "SEO Suite configuration",
+        "body": "In Stores → Configuration → KramKit → KramKit SEO Suite select a store view. The main switch starts disabled. Assign an owner to each metadata type and route.",
+        "url": "https://kramkit.com/extensions/seo-suite/knowledge/1.0.0-rc.1/"
+    },
+    {
+        "module": "KramKit_ShippingPaymentRestrictions",
+        "versions": [
+            "2.1.1"
+        ],
+        "title": "Shipping and Payment Restrictions configuration",
+        "body": "Select the websites and store views for each rule. Schedule rules in store time and use priority to let an exception take precedence over a restriction. Test the available methods again when changing the shipping address or selected carrier. To pause rules at a specific scope, open Stores → Configuration → Sales → KramKit Shipping and Payment Restrictions and switch Enforce active rules to No.",
+        "url": "https://kramkit.com/extensions/shipping-payment-restrictions/knowledge/2.1.1/"
+    },
+    {
+        "module": "KramKit_ShippingTableRates",
+        "versions": [
+            "1.0.0-rc.1"
+        ],
+        "title": "Shipping Table Rates & Estimator configuration",
+        "body": "Activate the carrier and product estimates explicitly for the intended store view. Review approval and publication permissions, currency, shipping tax, delivery classes, weights and discounts. Compare the draft before publication; the first publication supersedes the inherited fallback for that view.",
+        "url": "https://kramkit.com/extensions/shipping-table-rates/knowledge/1.0.0-rc.1/"
+    },
+    {
+        "module": "KramKit_ShippingTableRates",
+        "versions": [
+            "1.0.0"
+        ],
+        "title": "Shipping Table Rates & Estimator configuration",
+        "body": "Open Stores → Configuration → Sales → Delivery Methods → KramKit Shipping Table Rates & Estimator. Enable the carrier and product estimates for the intended store view. Compare the draft before publication. The first publication supersedes the inherited fallback for that view.",
+        "url": "https://kramkit.com/extensions/shipping-table-rates/knowledge/1.0.0/"
+    },
+    {
+        "module": "KramKit_Smtp",
+        "versions": [
+            "1.0.0-rc.1"
+        ],
+        "title": "SMTP & Email Delivery configuration",
+        "body": "Routing and the sales outbox start disabled. Scope each profile to the intended store views, keep credentials in protected deployment configuration and use verified TLS. Restrict test stores to approved relays and grant connection checks separately from configuration.",
+        "url": "https://kramkit.com/extensions/smtp/knowledge/1.0.0-rc.1/"
+    },
+    {
+        "module": "KramKit_StoreHealth",
+        "versions": [
+            "1.2.0"
+        ],
+        "title": "Store Health configuration",
+        "body": "Open Stores → Configuration → KramKit → Store Health & Diagnostics. Start with shared schedule and alert settings, then tune sales and sampling at the intended store scope. Grant view, run, export, incident review and alert controls separately. Diagnostic viewers can see all monitored stores. Keep optional network and browser measurements off until the appropriate controls are in place.",
+        "url": "https://kramkit.com/extensions/store-health/knowledge/1.2.0/"
+    },
+    {
+        "module": "KramKit_UrlRewriteRepair",
+        "versions": [
+            "1.1.0-rc.1"
+        ],
+        "title": "URL Rewrite Repair configuration",
+        "body": "Review permissions and store scope. The optional route-verification marker is off by default; review the release README before exposing numeric identifiers. Admin displays verification commands but does not contact the storefront.",
+        "url": "https://kramkit.com/extensions/url-rewrite-repair/knowledge/1.1.0-rc.1/"
+    },
+    {
+        "module": "KramKit_UrlRewriteRepair",
+        "versions": [
+            "1.1.0"
+        ],
+        "title": "URL Rewrite Repair configuration",
+        "body": "Review Stores → Configuration → General → Web → URL Rewrite Monitoring for the intended store. Monitoring is enabled by default for active store views. Check the default cron group and open Marketing → SEO & Search → URL Rewrite Diagnostics. The optional route marker is off by default.",
+        "url": "https://kramkit.com/extensions/url-rewrite-repair/knowledge/1.1.0/"
+    },
+    {
+        "module": "KramKit_Webhooks",
+        "versions": [
+            "2.4.0"
+        ],
+        "title": "Webhooks configuration",
+        "body": "Set the endpoint, secret and event subscription. Select the fields the receiver needs and configure asynchronous handling and retry behavior before enabling delivery.",
+        "url": "https://kramkit.com/extensions/webhooks/knowledge/2.4.0/"
     }
 ]

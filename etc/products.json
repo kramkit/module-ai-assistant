@@ -1,158 +1,516 @@
 [
     {
+        "module": "KramKit_AbandonedCartRecovery",
+        "name": "Abandoned Cart Recovery",
+        "summary": "Review inactive carts and let eligible shoppers request a reminder or separately opt into a recovery campaign.",
+        "package": "kramkit/module-abandoned-cart-recovery",
+        "url": "https://kramkit.com/extensions/abandoned-cart-recovery/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_AdminActivityLog",
+        "name": "Admin Activity Log",
+        "summary": "Investigate Magento changes across channels, review security findings and approve guarded configuration corrections.",
+        "package": "kramkit/module-admin-activity-log",
+        "url": "https://kramkit.com/extensions/admin-activity-log/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_AiCommerceReadiness",
+        "name": "AI Commerce Readiness",
+        "summary": "Check whether shopping assistants can find the right Magento product, price and availability.",
+        "package": "kramkit/module-ai-commerce-readiness",
+        "url": "https://kramkit.com/extensions/ai-commerce-readiness/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_AjaxCart",
+        "name": "AJAX Cart & Quick View",
+        "summary": "Preview products and edit the saved cart from listings with optional variant changes and accessory selection.",
+        "package": "kramkit/module-ajax-cart",
+        "url": "https://kramkit.com/extensions/ajax-cart/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_AutomaticRelatedProducts",
+        "name": "Automatic Related Products",
+        "summary": "Recommend compatible accessories and review why an item qualifies before enabling storefront recommendations.",
+        "package": "kramkit/module-automatic-related-products",
+        "url": "https://kramkit.com/extensions/automatic-related-products/",
+        "guidance_only": true
+    },
+    {
         "module": "KramKit_Blog",
-        "name": "KramKit Blog",
+        "name": "Blog",
         "summary": "KramKit Blog for Magento with editorial review, shoppable guides and reading series",
-        "package": "kramkit/module-blog"
+        "package": "kramkit/module-blog",
+        "url": "https://kramkit.com/extensions/blog/"
+    },
+    {
+        "module": "KramKit_CatalogPermissions",
+        "name": "B2B Catalog Permissions",
+        "summary": "Decide which products buyers can see, which prices they can view and what they can purchase.",
+        "package": "kramkit/module-catalog-permissions",
+        "url": "https://kramkit.com/extensions/catalog-permissions/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_CategoryMerchandising",
+        "name": "Category Merchandising",
+        "summary": "Review, approve and publish the product order shoppers see in Magento category listings.",
+        "package": "kramkit/module-category-merchandising",
+        "url": "https://kramkit.com/extensions/category-merchandising/",
+        "guidance_only": true
     },
     {
         "module": "KramKit_Checkout",
-        "name": "KramKit Checkout",
+        "name": "Checkout",
         "summary": "A lightweight, server-rendered storefront checkout with live order review for Magento 2",
-        "package": "kramkit/module-checkout"
+        "package": "kramkit/module-checkout",
+        "url": "https://kramkit.com/extensions/checkout/"
     },
     {
         "module": "KramKit_CheckoutAdobePayments",
-        "name": "KramKit Checkout Adobe Payment Services",
+        "name": "Adobe Payment Services",
         "summary": "Adobe Payment Services PayPal approval for KramKit Checkout on Magento 2",
-        "package": "kramkit/module-checkout-adobe-payments"
+        "package": "kramkit/module-checkout-adobe-payments",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutAdobePayments",
+        "aliases": [
+            "Checkout Adobe Payment Services"
+        ]
     },
     {
         "module": "KramKit_CheckoutAdyen",
-        "name": "KramKit Checkout Adyen",
+        "name": "Adyen",
         "summary": "Adyen cards and bank redirects for KramKit Checkout",
-        "package": "kramkit/module-checkout-adyen"
+        "package": "kramkit/module-checkout-adyen",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutAdyen",
+        "aliases": [
+            "Checkout Adyen"
+        ]
     },
     {
         "module": "KramKit_CheckoutBraintree",
-        "name": "KramKit Checkout Braintree",
+        "name": "Braintree",
         "summary": "Braintree Hosted Fields support for KramKit Checkout on Magento 2",
-        "package": "kramkit/module-checkout-braintree"
+        "package": "kramkit/module-checkout-braintree",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutBraintree",
+        "aliases": [
+            "Checkout Braintree"
+        ]
+    },
+    {
+        "module": "KramKit_CheckoutFields",
+        "name": "Checkout Fields & Order Attributes",
+        "summary": "Ask for delivery notes, gift messages or purchase references at checkout and keep the answers with each order.",
+        "package": "kramkit/module-checkout-fields",
+        "url": "https://kramkit.com/extensions/checkout-fields/",
+        "guidance_only": true
     },
     {
         "module": "KramKit_CheckoutInsights",
-        "name": "KramKit Checkout Insights",
+        "name": "Checkout Insights",
         "summary": "Optional server-side checkout layout experiments for Magento 2",
-        "package": "kramkit/module-checkout-insights"
+        "package": "kramkit/module-checkout-insights",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutInsights"
     },
     {
         "module": "KramKit_CheckoutMollie",
-        "name": "KramKit Checkout Mollie",
+        "name": "Mollie",
         "summary": "Mollie hosted payment support for KramKit Checkout on Magento 2",
-        "package": "kramkit/module-checkout-mollie"
+        "package": "kramkit/module-checkout-mollie",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutMollie",
+        "aliases": [
+            "Checkout Mollie"
+        ]
     },
     {
         "module": "KramKit_CheckoutMultiSafepay",
-        "name": "KramKit Checkout for MultiSafepay",
+        "name": "MultiSafepay",
         "summary": "MultiSafepay hosted payments for KramKit Checkout on Magento 2",
-        "package": "kramkit/module-checkout-multisafepay"
+        "package": "kramkit/module-checkout-multisafepay",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutMultiSafepay",
+        "aliases": [
+            "Checkout for MultiSafepay"
+        ]
     },
     {
         "module": "KramKit_CheckoutPayNL",
-        "name": "KramKit Checkout PAY.",
+        "name": "PAY.",
         "summary": "PAY. hosted payment support for KramKit Checkout on Magento 2",
-        "package": "kramkit/module-checkout-paynl"
+        "package": "kramkit/module-checkout-paynl",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutPayNL",
+        "aliases": [
+            "Checkout PAY."
+        ]
     },
     {
         "module": "KramKit_CheckoutPayplug",
-        "name": "KramKit Checkout for Payplug",
+        "name": "Payplug",
         "summary": "Payplug hosted payment support for KramKit Checkout on Magento 2",
-        "package": "kramkit/module-checkout-payplug"
+        "package": "kramkit/module-checkout-payplug",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutPayplug",
+        "aliases": [
+            "Checkout for Payplug"
+        ]
     },
     {
         "module": "KramKit_CheckoutPaytrail",
-        "name": "KramKit Checkout Paytrail",
+        "name": "Paytrail",
         "summary": "Paytrail hosted payment support for KramKit Checkout on Magento 2",
-        "package": "kramkit/module-checkout-paytrail"
+        "package": "kramkit/module-checkout-paytrail",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutPaytrail",
+        "aliases": [
+            "Checkout Paytrail"
+        ]
     },
     {
         "module": "KramKit_CheckoutQuickPay",
-        "name": "KramKit Checkout for QuickPay",
+        "name": "QuickPay",
         "summary": "QuickPay hosted payment support for KramKit Checkout on Magento 2",
-        "package": "kramkit/module-checkout-quickpay"
+        "package": "kramkit/module-checkout-quickpay",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutQuickPay",
+        "aliases": [
+            "Checkout for QuickPay"
+        ]
     },
     {
         "module": "KramKit_CheckoutStripe",
-        "name": "KramKit Checkout – Stripe",
+        "name": "Stripe Checkout",
         "summary": "Hosted Stripe Checkout support for KramKit Checkout on Magento 2",
-        "package": "kramkit/module-checkout-stripe"
+        "package": "kramkit/module-checkout-stripe",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutStripe",
+        "aliases": [
+            "Checkout – Stripe"
+        ]
     },
     {
         "module": "KramKit_CheckoutWorldline",
-        "name": "KramKit Checkout for Worldline Direct",
+        "name": "Worldline",
         "summary": "Worldline Direct hosted payments for KramKit Checkout on Magento 2",
-        "package": "kramkit/module-checkout-worldline"
+        "package": "kramkit/module-checkout-worldline",
+        "url": "https://kramkit.com/extensions/checkout/#KramKit_CheckoutWorldline",
+        "aliases": [
+            "Checkout for Worldline Direct"
+        ]
+    },
+    {
+        "module": "KramKit_CompanyAccounts",
+        "name": "Company Accounts",
+        "summary": "Manage company teams, cost centers, purchase approvals and budgets in Magento.",
+        "package": "kramkit/module-company-accounts",
+        "url": "https://kramkit.com/extensions/company-accounts/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_ConfigurableProductMatrix",
+        "name": "Configurable Product Matrix",
+        "summary": "Let shoppers select quantities for configurable product variants in a bulk-ordering grid.",
+        "package": "kramkit/module-configurable-product-matrix",
+        "url": "https://kramkit.com/extensions/configurable-product-matrix/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_CookieConsent",
+        "name": "Cookie Consent",
+        "summary": "Manage storefront consent in Magento and verify which services load after shoppers make a choice.",
+        "package": "kramkit/module-cookie-consent",
+        "url": "https://kramkit.com/extensions/cookie-consent/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_CronQueueManager",
+        "name": "Cron & Queue Manager",
+        "summary": "Inspect cron and queue delays, trace consumer configuration and review retained incidents in Magento Admin.",
+        "package": "kramkit/module-cron-queue-manager",
+        "url": "https://kramkit.com/extensions/cron-queue-manager/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_CustomerApproval",
+        "name": "Customer Registration & Approval",
+        "summary": "Review business registration requests and control when customers can sign in.",
+        "package": "kramkit/module-customer-approval",
+        "url": "https://kramkit.com/extensions/customer-approval/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_CustomerSpecificPricing",
+        "name": "Customer-Specific Pricing",
+        "summary": "Set prices for individual buyers or share a price list with selected accounts. Trace each order line back to the agreement used at checkout.",
+        "package": "kramkit/module-customer-specific-pricing",
+        "url": "https://kramkit.com/extensions/customer-specific-pricing/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_DeliveryDate",
+        "name": "Delivery Date",
+        "summary": "Let shoppers choose a delivery date and time that fits your route, vehicle capacity and preparation schedule.",
+        "package": "kramkit/module-delivery-date",
+        "url": "https://kramkit.com/extensions/delivery-date/",
+        "guidance_only": true
     },
     {
         "module": "KramKit_ElasticSearch",
-        "name": "KramKit Search Studio",
+        "name": "Search Studio",
         "summary": "KramKit Search Studio for Magento with instant discovery, relevance rules and search analytics",
-        "package": "kramkit/module-elastic-search"
+        "package": "kramkit/module-elastic-search",
+        "url": "https://kramkit.com/extensions/search-studio/"
     },
     {
         "module": "KramKit_EmailTemplates",
-        "name": "KramKit Email Studio",
+        "name": "Email Studio",
         "summary": "KramKit Email Studio for responsive Magento transactional templates, revisions and scoped publishing",
-        "package": "kramkit/module-email-templates"
+        "package": "kramkit/module-email-templates",
+        "url": "https://kramkit.com/extensions/email-studio/"
+    },
+    {
+        "module": "KramKit_EuPriceHistory",
+        "name": "EU Price History",
+        "summary": "Review price history, independently approve reductions and display the relevant prior low to shoppers.",
+        "package": "kramkit/module-eu-price-history",
+        "url": "https://kramkit.com/extensions/eu-price-history/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_EuProductSafety",
+        "name": "EU Product Safety",
+        "summary": "Review product safety information by store view and publish a checked version to the product page.",
+        "package": "kramkit/module-eu-product-safety",
+        "url": "https://kramkit.com/extensions/eu-product-safety/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_EuProductSafetyFeed",
+        "name": "EU Product Safety Feed Adapter",
+        "summary": "Public release candidate for evaluation in an isolated Magento store. Review the platform dependency advisories with security checks enabled before installation.",
+        "package": "kramkit/module-eu-product-safety-feed",
+        "url": "https://kramkit.com/extensions/eu-product-safety/#KramKit_EuProductSafetyFeed",
+        "guidance_only": true
     },
     {
         "module": "KramKit_EuVat",
-        "name": "KramKit EU VAT",
+        "name": "EU VAT",
         "summary": "KramKit EU VAT for Magento 2 with registry checks, per-address tax decisions and order evidence",
-        "package": "kramkit/module-eu-vat"
+        "package": "kramkit/module-eu-vat",
+        "url": "https://kramkit.com/extensions/eu-vat/"
     },
     {
         "module": "KramKit_FreeGift",
-        "name": "KramKit Free Gift",
+        "name": "Free Gift",
         "summary": "Cart rewards, gift selection and promotional pricing for Magento 2",
-        "package": "kramkit/module-free-gift"
+        "package": "kramkit/module-free-gift",
+        "url": "https://kramkit.com/extensions/free-gift/"
     },
     {
         "module": "KramKit_GoogleAnalytics",
-        "name": "KramKit Google Analytics / GTM",
+        "name": "Google Analytics / GTM",
         "summary": "KramKit Google Analytics / GTM for Magento 2 with GA4 ecommerce, Consent Mode and Measurement Protocol",
-        "package": "kramkit/module-google-analytics"
+        "package": "kramkit/module-google-analytics",
+        "url": "https://kramkit.com/extensions/google-analytics/"
+    },
+    {
+        "module": "KramKit_HyvaCompatibilityTools",
+        "name": "Hyvä Compatibility Tools",
+        "summary": "Review store-specific Hyvä compatibility evidence and staging checks before a release.",
+        "package": "kramkit/module-hyva-compatibility-tools",
+        "url": "https://kramkit.com/extensions/hyva-compatibility-tools/",
+        "guidance_only": true
     },
     {
         "module": "KramKit_LayerNavigation",
-        "name": "KramKit Improved Layered Navigation",
+        "name": "Improved Layered Navigation",
         "summary": "KramKit Improved Layered Navigation for Magento 2, Hyvä and Luma",
-        "package": "kramkit/module-layer-navigation"
+        "package": "kramkit/module-layer-navigation",
+        "url": "https://kramkit.com/extensions/layered-navigation/"
     },
     {
         "module": "KramKit_LumaCsp",
-        "name": "KramKit Luma CSP",
+        "name": "Luma CSP",
         "summary": "KramKit.com strict CSP support for Magento Luma catalog listings",
-        "package": "kramkit/module-luma-csp"
+        "package": "kramkit/module-luma-csp",
+        "url": "https://kramkit.com/extensions/layered-navigation/#KramKit_LumaCsp"
+    },
+    {
+        "module": "KramKit_MsiInventoryDiagnostics",
+        "name": "MSI Inventory Diagnostics",
+        "summary": "Investigate why a particular quantity of a product is available on one website and rejected on another.",
+        "package": "kramkit/module-msi-inventory-diagnostics",
+        "url": "https://kramkit.com/extensions/msi-inventory-diagnostics/",
+        "guidance_only": true
     },
     {
         "module": "KramKit_OrderExport",
-        "name": "KramKit Order Export",
+        "name": "Order Export",
         "summary": "Order Export for Magento with versioned profiles, streaming files and verified delivery history",
-        "package": "kramkit/module-order-export"
+        "package": "kramkit/module-order-export",
+        "url": "https://kramkit.com/extensions/order-export/"
+    },
+    {
+        "module": "KramKit_OrderGrid",
+        "name": "Admin Order Grid Enhancements",
+        "summary": "Review partial shipments, dispatch deadlines, tracking gaps, reference lists and team labels in the Admin order grid.",
+        "package": "kramkit/module-order-grid",
+        "url": "https://kramkit.com/extensions/order-grid/",
+        "guidance_only": true
     },
     {
         "module": "KramKit_PageSpeedOptimizer",
-        "name": "KramKit Page Speed Optimizer",
+        "name": "Page Speed Optimizer",
         "summary": "KramKit Page Speed Optimizer for Magento storefronts, media and performance budgets",
-        "package": "kramkit/module-page-speed-optimizer"
+        "package": "kramkit/module-page-speed-optimizer",
+        "url": "https://kramkit.com/extensions/page-speed-optimizer/"
     },
     {
         "module": "KramKit_PdfStudio",
-        "name": "KramKit PDF Studio",
+        "name": "PDF Studio",
         "summary": "KramKit PDF Studio for scoped, versioned sales, warehouse and catalog documents",
-        "package": "kramkit/module-pdf-studio"
+        "package": "kramkit/module-pdf-studio",
+        "url": "https://kramkit.com/extensions/pdf-studio/"
+    },
+    {
+        "module": "KramKit_ProductAlerts",
+        "name": "Back in Stock & Price Alerts",
+        "summary": "Let shoppers request confirmed stock and price alerts for an exact product selection.",
+        "package": "kramkit/module-product-alerts",
+        "url": "https://kramkit.com/extensions/product-alerts/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_ProductAttachments",
+        "name": "Product Attachments",
+        "summary": "Publish versioned product manuals, specifications and certificates with a review workflow.",
+        "package": "kramkit/module-product-attachments",
+        "url": "https://kramkit.com/extensions/product-attachments/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_ProductFeed",
+        "name": "Product Feed & Catalog Audit",
+        "summary": "Build store-view product feeds, audit changes and choose when to publish or deliver them.",
+        "package": "kramkit/module-product-feed",
+        "url": "https://kramkit.com/extensions/product-feed/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_ProductGrid",
+        "name": "Product Grid & Bulk Editor",
+        "summary": "Select products, stage bulk edits and review exact values before applying a batch.",
+        "package": "kramkit/module-product-grid",
+        "url": "https://kramkit.com/extensions/product-grid/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_ProductImport",
+        "name": "Product Import & Stock Sync",
+        "summary": "Preview supplier files, create Magento products and synchronize prices and warehouse stock.",
+        "package": "kramkit/module-product-import",
+        "url": "https://kramkit.com/extensions/product-import/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_ProductLabels",
+        "name": "Product Labels",
+        "summary": "Show Magento product labels that follow the selected variant, with a preview before publishing.",
+        "package": "kramkit/module-product-labels",
+        "url": "https://kramkit.com/extensions/product-labels/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_ProductLabelsInsights",
+        "name": "Product Labels Insights",
+        "summary": "Measure Product Labels activity with consent-aware local reporting and holdout studies.",
+        "package": "kramkit/module-product-labels-insights",
+        "url": "https://kramkit.com/extensions/product-labels/#KramKit_ProductLabelsInsights",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_ProductReviews",
+        "name": "Product Reviews & Q&A",
+        "summary": "Moderate product questions in Magento and give shoppers relevant answers alongside native reviews.",
+        "package": "kramkit/module-product-reviews",
+        "url": "https://kramkit.com/extensions/product-reviews/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_ProfitMarginReports",
+        "name": "Profit & Margin Reports",
+        "summary": "See profit after delivery, payment, advertising and return costs by SKU, order or day.",
+        "package": "kramkit/module-profit-margin-reports",
+        "url": "https://kramkit.com/extensions/profit-margin-reports/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_RequestQuote",
+        "name": "Request a Quote",
+        "summary": "Manage wholesale quote negotiations, margin approvals, proposal PDFs and conversion to orders.",
+        "package": "kramkit/module-request-quote",
+        "url": "https://kramkit.com/extensions/request-quote/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_Rma",
+        "name": "Returns and RMA",
+        "summary": "Handle Magento return requests, warehouse receiving and settlements in one workflow.",
+        "package": "kramkit/module-rma",
+        "url": "https://kramkit.com/extensions/rma/",
+        "guidance_only": true
     },
     {
         "module": "KramKit_SeoSuite",
-        "name": "KramKit SEO Suite",
+        "name": "SEO Suite",
         "summary": "KramKit SEO Suite for Magento 2 storefronts, Hyvä and Luma",
-        "package": "kramkit/module-seo-suite"
+        "package": "kramkit/module-seo-suite",
+        "url": "https://kramkit.com/extensions/seo-suite/"
+    },
+    {
+        "module": "KramKit_ShippingPaymentRestrictions",
+        "name": "Shipping and Payment Restrictions",
+        "summary": "Control which shipping and payment methods customers can use, and preview rules before they go live.",
+        "package": "kramkit/module-shipping-payment-restrictions",
+        "url": "https://kramkit.com/extensions/shipping-payment-restrictions/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_ShippingTableRates",
+        "name": "Shipping Table Rates & Estimator",
+        "summary": "Compare and approve shipping tables in Magento, then show customers an estimate on the product page.",
+        "package": "kramkit/module-shipping-table-rates",
+        "url": "https://kramkit.com/extensions/shipping-table-rates/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_Smtp",
+        "name": "SMTP & Email Delivery",
+        "summary": "Route Magento email per store view, check TLS and authentication, and trace relay handoffs.",
+        "package": "kramkit/module-smtp",
+        "url": "https://kramkit.com/extensions/smtp/",
+        "guidance_only": true
     },
     {
         "module": "KramKit_StoreHealth",
-        "name": "KramKit Store Health & Diagnostics",
+        "name": "Store Health",
         "summary": "Store Health & Diagnostics for Magento with store-specific checks, incident history and change alerts",
-        "package": "kramkit/module-store-health"
+        "package": "kramkit/module-store-health",
+        "url": "https://kramkit.com/extensions/store-health/",
+        "aliases": [
+            "Store Health & Diagnostics"
+        ]
+    },
+    {
+        "module": "KramKit_UrlRewriteRepair",
+        "name": "URL Rewrite Repair",
+        "summary": "Find missing store-view routes, review the repair and verify the page shoppers receive.",
+        "package": "kramkit/module-url-rewrite-repair",
+        "url": "https://kramkit.com/extensions/url-rewrite-repair/",
+        "guidance_only": true
+    },
+    {
+        "module": "KramKit_Webhooks",
+        "name": "Webhooks",
+        "summary": "Send signed Magento events to an ERP, warehouse, CRM or automation workflow.",
+        "package": "kramkit/module-webhooks",
+        "url": "https://kramkit.com/extensions/webhooks/",
+        "guidance_only": true
     }
 ]

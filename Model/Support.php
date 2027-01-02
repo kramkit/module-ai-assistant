@@ -11,6 +11,8 @@ use Magento\Framework\Exception\LocalizedException;
 
 class Support
 {
+    private const PROBLEM_TYPES = ['support', 'bug_report', 'configuration_help', 'magento_diagnostics'];
+
     public function __construct(
         private readonly CentralInterface $central,
         private readonly Review $review,
@@ -18,7 +20,8 @@ class Support
         private readonly Session $session,
         private readonly EncryptorInterface $encryptor,
         private readonly ProductMetadataInterface $platform,
-        private readonly Knowledge $knowledge
+        private readonly Knowledge $knowledge,
+        private readonly TicketDiagnostics $diagnostics
     ) {
     }
 
@@ -49,19 +52,38 @@ class Support
             $payload['type'] = $type;
             $payload['subject'] = $this->safe->input($data['subject'] ?? null, 120);
             $installed = $this->central->inventory();
+            $problem = in_array($type, self::PROBLEM_TYPES, true);
+            $module = $page['module'];
+            if (array_key_exists('support_module', $data)) {
+                $module = $data['support_module'];
+                if (!is_string($module) || ($module !== '' && !array_key_exists($module, $installed))) {
+                    throw new LocalizedException(__('Select an enabled KramKit module or Magento.'));
+                }
+            }
             $payload['context'] = array_filter([
-                'module' => $page['module'],
-                'version' => $installed[$page['module']] ?? null,
-                'magento' => $this->platform->getVersion(),
+                'module' => $module,
+                'version' => TicketDiagnostics::release($installed[$module] ?? null),
+                'magento' => TicketDiagnostics::release($this->platform->getVersion()),
             ]);
+            if ($problem) {
+                foreach (['steps' => 1200, 'expected' => 800] as $key => $limit) {
+                    $value = $data[$key] ?? '';
+                    if (!is_string($value) || trim($value) !== '') {
+                        $payload[$key] = $this->safe->input($value, $limit);
+                    }
+                }
+                if (($data['include_diagnostics'] ?? false) === true) {
+                    $payload['context']['diagnostics'] = $this->diagnostics->capture(['module' => $module] + $page, $installed);
+                }
+            }
             if ($type === 'feature_request') {
                 if (($data['share_need'] ?? false) === true) {
-                    if (!array_key_exists($page['module'], $installed)) {
+                    if (!array_key_exists($module, $installed)) {
                         throw new LocalizedException(__('Select an installed product before sharing a feature request count.'));
                     }
                     $payload['share_need'] = true;
                 }
-                $items = $this->knowledge->search($payload['subject'], '', $installed);
+                $items = $this->knowledge->search($payload['subject'], $module, $installed);
             }
         }
         return [
@@ -77,6 +99,15 @@ class Support
         $payload = ['actor' => $actor];
         if ($action === 'send') {
             $payload += $this->review->consume('ticket', $id);
+            if (isset($payload['context']['diagnostics']) || isset($payload['steps']) || isset($payload['expected'])) {
+                // Older transports discard fields they do not recognize.
+                if (!method_exists($this->central, 'supportsTicketDiagnostics')
+                    || !$this->central->supportsTicketDiagnostics()
+                ) {
+                    throw new LocalizedException(__('Update KramKit Core before sending a detailed problem report.'));
+                }
+                $this->diagnostics->checkAccess($payload['context']);
+            }
             $payload['request_id'] = $id;
             $operation = isset($payload['id']) ? 'ticket.reply' : 'ticket.create';
         } elseif ($action === 'read') {

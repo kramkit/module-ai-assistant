@@ -47,11 +47,11 @@ class Workspace
             'open' => $this->open($page),
             'recommend' => ['offer' => $this->recommendations->offer($page['module'], $this->central->inventory())],
             'select' => $this->select($page, $data['module'] ?? null),
-            'search' => ['items' => $this->knowledge->search(
+            'search' => $this->knowledge->lookup(
                 $this->safe->input($question),
                 $page['module'],
                 $this->central->inventory()
-            )],
+            ),
             'ask' => $this->conversation->ask($page, $token, $question, $adminLocale),
             'suggest' => $this->suggest($page),
             'preview' => ['plan' => $this->engine->preview(
@@ -95,6 +95,8 @@ class Workspace
         return [
             'module' => $page['module'],
             'products' => $this->knowledge->productLabels($products),
+            'support_products' => $this->access->allowed('support')
+                ? $this->knowledge->productLabels(array_keys($installed)) : [],
             'version' => $installed[$page['module']] ?? null,
             'fields' => $caps['current'] ?? [],
             'schema' => $caps['schema']['properties'] ?? [],

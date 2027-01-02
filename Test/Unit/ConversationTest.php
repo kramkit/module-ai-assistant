@@ -64,17 +64,39 @@ final class ConversationTest extends TestCase
         $this->router->method('conversationScope')->willReturn(self::ROUTE);
         $this->engine = $this->createMock(Engine::class);
         $this->engine->expects(self::never())->method('apply');
+        $knowledge = $this->createStub(Knowledge::class);
+        $knowledge->method('lookup')->willReturnCallback(static fn (string $question, string $module) => [
+            'module' => str_contains($question, 'Product Feed') ? 'KramKit_ProductFeed' : $module,
+            'items' => [],
+        ]);
         $this->conversation = new Conversation(
             $session,
             $access,
             $central,
-            $this->createStub(Knowledge::class),
+            $knowledge,
             $this->createStub(StoreProfile::class),
             new Proposal(),
             $this->router,
             $this->engine,
             new SafeText(),
         );
+    }
+
+    public function testAskingAboutAnotherModuleKeepsFollowUpsReadOnly(): void
+    {
+        $this->engine->expects(self::never())->method('capabilities');
+        $this->router->expects(self::exactly(2))->method('complete')->willReturnCallback(
+            static function (array $messages, array $schema): string {
+                $request = json_decode($messages[array_key_last($messages)]['content'], true, 512, JSON_THROW_ON_ERROR);
+                self::assertSame('KramKit_ProductFeed', $request['context']['module']);
+                self::assertSame([], $request['context']['fields']);
+                self::assertArrayNotHasKey('changes', $schema['properties']);
+                return '{"decision":"answer","answer":"Open the profile."}';
+            }
+        );
+        foreach (['How do I set up Product Feed?', 'And how do I test it?'] as $question) {
+            self::assertNull($this->conversation->ask(self::PAGE, self::TOKEN, $question)['plan']);
+        }
     }
 
     #[DataProvider('localeCases')]

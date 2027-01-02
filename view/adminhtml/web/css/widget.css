@@ -79,6 +79,14 @@
 .kk-assist footer { border-top: 1px solid var(--line); padding: 10px 15px 14px; }
 .kk-assist footer .kk-primary { margin-left: auto; }
 .kk-assist .kk-tickets button { display: block; width: 100%; text-align: left; margin-bottom: 6px; }
+.kk-assist .kk-report-issue { display: block; margin: 6px 0 14px; background: transparent; color: var(--teal); }
+.kk-assist .kk-diagnostics-choice { font-weight: 600; }
+.kk-assist .kk-review-context { margin: 12px 0; padding-top: 10px; border-top: 1px solid var(--line); }
+.kk-assist .kk-review-context > strong { margin-top: 10px; }
+.kk-assist .kk-review-row { margin: 6px 0; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.kk-assist .kk-review-label { display: block; font-weight: 600; color: #52666a; }
+.kk-assist .kk-review-list { margin: 7px 0; padding: 7px 9px; background: #f3f7f6; border-radius: 7px; }
+.kk-assist .kk-review-list summary { cursor: pointer; font-weight: 600; }
 .kk-assist .kk-body button { margin: 3px 4px 3px 0; }
 .kk-assist .kk-error { color: #a43620; }
 @media (max-width: 490px) { .kk-assist { bottom: 12px; right: 12px; } }
