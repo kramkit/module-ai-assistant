@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.1.2 · 2027-01-02
+
+Find setup, release notes and verification instructions for the installed product version after a public catalog refresh. Product, Magento module and Composer package names can all be used to find a guide. Review optional diagnostics and reproduction steps before submitting a support request.
+
+Install alongside Core 0.1.2. The release checks covered the store connection, Magento Admin and scoped configuration apply, readback and revert across five product integrations. See [release verification](README.md#release-verification) for the tested Magento stack.
+
 ## 0.1.2-rc.3 · 2027-01-02
 
 Keep the installed release notes in the four excerpts sent to the Assistant when a synchronized overview also matches the product name. A question in another language can now use the matching setup, release notes and verification instructions without increasing the request size limit.
