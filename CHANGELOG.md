@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.1.3 · 2027-01-02
+
+Restore offline setup, verification and change notes for the stable versions of AI Assistant, Core, AJAX Cart, Company Accounts, Configurable Product Matrix, Product Reviews and Request a Quote. The bundled Request a Quote guide explains inventory compatibility and concurrent checkout. Earlier version guides remain available.
+
+Update AI Assistant alongside Core 0.1.2 and clear the Magento configuration cache. No schema, permissions or provider configuration changes are required.
+
 ## 0.1.2 · 2027-01-02
 
 Find setup, release notes and verification instructions for the installed product version after a public catalog refresh. Product, Magento module and Composer package names can all be used to find a guide. Review optional diagnostics and reproduction steps before submitting a support request.

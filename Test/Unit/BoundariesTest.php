@@ -205,6 +205,19 @@ class BoundariesTest extends TestCase
             $candidate = $stable . ($module === 'KramKit_ProductGrid' ? '-rc.2' : '-rc.1');
             self::assertArrayHasKey($candidate, $versions[$module], $module);
         }
+        foreach ([
+            'KramKit_AiAssistant' => ['0.1.2', '0.1.3'],
+            'KramKit_Core' => ['0.1.2'],
+            'KramKit_AjaxCart' => ['1.3.1'],
+            'KramKit_CompanyAccounts' => ['1.1.2'],
+            'KramKit_ConfigurableProductMatrix' => ['1.0.1'],
+            'KramKit_ProductReviews' => ['1.3.1'],
+            'KramKit_RequestQuote' => ['1.0.4'],
+        ] as $module => $releases) {
+            foreach ($releases as $release) {
+                self::assertArrayHasKey($release, $versions[$module], $module);
+            }
+        }
         foreach ($products as $entry) {
             $module = $entry['module'];
             self::assertArrayHasKey($module, $versions);
