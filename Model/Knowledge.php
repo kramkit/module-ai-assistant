@@ -197,6 +197,8 @@ class Knowledge
             $score = 0;
             $excerpt = '';
             $title = $this->words($doc['title']);
+            $titleScore = count(array_intersect($terms, $title));
+            $hasSections = false;
             foreach ($this->passages($doc['body']) as $chunk) {
                 $matches = count(array_intersect($terms, array_merge($title, $this->words($chunk))));
                 $hasPath = str_contains($chunk, 'Stores → Configuration');
@@ -210,6 +212,7 @@ class Knowledge
                     default => null,
                 };
                 if ($section !== null) {
+                    $hasSections = true;
                     if (in_array(strtolower($section), $terms, true)) {
                         $matches += 3;
                     }
@@ -225,11 +228,18 @@ class Knowledge
                     $excerpt = $chunk;
                 }
             }
-            if ($score > 0) {
+            // A name match alone would select the overview and crowd out release-specific sections.
+            if ($score > ($hasSections ? $titleScore : 0)) {
                 $items[] = $this->item('guide', $doc['title'], $excerpt, $doc['url'] ?? null, 1 + $score);
             }
         }
-        foreach ($reference as $section) {
+        // A keyword hit and the product summary may already occupy two of the four slots.
+        // Keep release notes and setup ahead of a generic verification reminder.
+        foreach (['Configuration', 'Changes', 'Verification'] as $heading) {
+            if (!isset($reference[$heading])) {
+                continue;
+            }
+            $section = $reference[$heading];
             if (!in_array($section['text'], array_column($items, 'text'), true)) {
                 $items[] = $section;
             }

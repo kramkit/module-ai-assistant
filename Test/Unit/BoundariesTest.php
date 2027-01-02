@@ -278,6 +278,37 @@ class BoundariesTest extends TestCase
         self::assertNotContains('guide', array_column($items, 'kind'));
     }
 
+    public function testTranslatedQuestionKeepsReleaseNotesWhenOnlyTheProductNameMatches(): void
+    {
+        $module = 'KramKit_Sample';
+        $central = $this->createStub(CentralInterface::class);
+        $central->method('catalog')->willReturn([
+            'version' => 9, 'services' => [],
+            'products' => [['module' => $module, 'name' => 'Sample Extension', 'summary' => 'General overview.']],
+            'documents' => [[
+                'module' => $module, 'versions' => ['1.0.1-rc.1'], 'title' => 'Sample Extension',
+                'body' => "Overview\nGeneral introduction.\n\nConfiguration\nChoose a scope."
+                    . "\n\nVerification\nCheck the result.\n\nChanges\nAdded a display option.",
+            ]],
+        ]);
+        $reader = $this->createStub(Reader::class);
+        $reader->method('getModuleDir')->willReturn(dirname(__DIR__, 2) . '/etc');
+        $knowledge = new Knowledge($central, $reader, new SafeText());
+        $items = $knowledge->search('Was ist neu in Sample Extension?', $module, [$module => '1.0.1-rc.1']);
+        self::assertCount(4, $items);
+        self::assertContains('current', array_column($items, 'kind'));
+        $text = implode("\n", array_column($items, 'text'));
+        self::assertStringContainsString('Choose a scope.', $text);
+        self::assertStringContainsString('Check the result.', $text);
+        self::assertStringContainsString('Added a display option.', $text);
+
+        // A match in the overview must not evict the exact release notes.
+        $specific = $knowledge->search('Introduction to Sample Extension', $module, [$module => '1.0.1-rc.1']);
+        self::assertCount(4, $specific);
+        self::assertStringContainsString('General introduction.', $specific[0]['text']);
+        self::assertStringContainsString('Added a display option.', implode("\n", array_column($specific, 'text')));
+    }
+
     public function testOlderCatalogCanUseExactSetupGuideUntilPublishedSetupIsAvailable(): void
     {
         $dir = dirname(__DIR__, 2) . '/etc';

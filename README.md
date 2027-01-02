@@ -1,22 +1,22 @@
 # KramKit AI Assistant for Magento Admin
 
-> [Guide](https://kramkit.com/extensions/#KramKit_AiAssistant) · [Installation](https://github.com/kramkit/module-ai-assistant/blob/v0.1.2-rc.2/README.md#installation) · [Check compatibility](https://kramkit.com/tools/compatibility/) · [Request a free assessment](https://kramkit.com/assessment/)
+> [Guide](https://kramkit.com/extensions/#KramKit_AiAssistant) · [Installation](https://github.com/kramkit/module-ai-assistant/blob/v0.1.2-rc.3/README.md#installation) · [Check compatibility](https://kramkit.com/tools/compatibility/) · [Request a free assessment](https://kramkit.com/assessment/)
 
-## 0.1.2-rc.2 · Staging release
+## 0.1.2-rc.3 · Staging release
 
-Find setup steps by product, module or package name. Review optional Magento diagnostics and reproduction steps before sending a support request. Update Core and AI Assistant together.
+Find setup steps by product, module or package name. Questions in another language retain the matching change notes after a catalog refresh. Review optional Magento diagnostics and reproduction steps before sending a support request. Update Core and AI Assistant together.
 
 Install both candidates from the Magento project root so Composer uses the matching releases.
 
 ```sh
-composer require kramkit/module-core:0.1.2-rc.2 kramkit/module-ai-assistant:0.1.2-rc.2 --with-dependencies
+composer require kramkit/module-core:0.1.2-rc.2 kramkit/module-ai-assistant:0.1.2-rc.3 --with-dependencies
 ```
 
 Test on a staging copy before production use. Run the normal Magento upgrade, rebuild generated classes and static assets, and clear the affected caches.
 
 This free module adds a compact assistant to KramKit Admin pages and pages with KramKit blocks. It can also run independently. The bundled catalog covers 76 modules and add-ons. With the matching product profiles installed, the Assistant supports [49 reversible settings across 31 of them](docs/AUTO-CONFIGURATION.md). The remaining 45 have guidance only. It makes no storefront network requests.
 
-Version [0.1.2-rc.2](CHANGELOG.md) leaves AI questions and notifications off by default. The inventory connection does not grant chat or support access. Enable online features only for authorized installations. Existing operator settings are preserved.
+Version [0.1.2-rc.3](CHANGELOG.md) leaves AI questions and notifications off by default. The inventory connection does not grant chat or support access. Enable online features only for authorized installations. Existing operator settings are preserved.
 
 ## Try the local workflow
 

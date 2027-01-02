@@ -1168,5 +1168,14 @@
         "title": "KramKit Core",
         "body": "Configuration\nOpen System → Tools → KramKit Extensions to see enabled modules and locally verified versions. Open Connect store only when the workspace has approved the store and the owner can confirm the public fingerprint. Inventory and chat access use separate approvals.\n\nVerification\nCompare the inventory with the enabled Magento modules. Use php bin/magento kramkit:central:connection status to check local connection state before a shared chat enrollment.\n\nChanges\nExtended integration checks for signed Assistant proposals across current product profiles. Core runtime and consent requirements are unchanged from the previous candidate.",
         "url": "https://kramkit.com/extensions/#KramKit_Core"
+    },
+    {
+        "module": "KramKit_AiAssistant",
+        "versions": [
+            "0.1.2-rc.3"
+        ],
+        "title": "KramKit AI Assistant",
+        "body": "Configuration\nOpen Stores → Configuration → General → KramKit AI Assistant. Grant Assistant permissions under System → Permissions → User Roles and sign in again. Open the intended KramKit section and store scope before selecting Settings.\n\nVerification\nUse Ask → Search locally with an installed module name or Composer package. On a test scope, preview a supported setting, approve it, reload the native form, then use Settings → Recent plans to undo it and check inheritance.\n\nChanges\nKeep the exact installed release notes in the limited search results after refreshing the public catalog. A match on the product name alone no longer prioritizes a generic introduction over setup and release details.",
+        "url": "https://kramkit.com/extensions/#KramKit_AiAssistant"
     }
 ]
