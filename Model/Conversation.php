@@ -130,6 +130,7 @@ TEXT;
         ]);
         return [
             'decision' => $reply['decision'],
+            'module' => $module,
             'answer' => $reply['answer'],
             'plan' => $plan,
             'items' => $items,

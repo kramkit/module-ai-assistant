@@ -1,5 +1,13 @@
 # KramKit AI Assistant for Magento Admin
 
+> [Guide](https://kramkit.com/extensions/#KramKit_AiAssistant) · [Installation](https://github.com/kramkit/module-ai-assistant/blob/v0.1.1/README.md#installation) · [Check compatibility](https://kramkit.com/tools/compatibility/) · [Request a free assessment](https://kramkit.com/assessment/)
+
+## 0.1.2-rc.1 · Staging release
+
+Find setup steps by product, module or package name. Review optional Magento diagnostics and reproduction steps before sending a support request. Update Core and AI Assistant together.
+
+Test on a staging copy before production use. Run the normal Magento upgrade, rebuild generated classes and static assets, and clear the affected caches.
+
 This free module adds a compact assistant to KramKit Admin pages and pages with KramKit blocks. It can also run independently. Local search covers 63 products and add-ons. The Assistant supports [41 reversible settings across 26 of them](docs/AUTO-CONFIGURATION.md). The remaining 37 have guidance only. It makes no storefront network requests.
 
 Version [0.1.2-rc.1](CHANGELOG.md) leaves AI questions and notifications off by default. The inventory connection does not grant chat or support access. Enable online features only for authorized installations. Existing operator settings are preserved.
@@ -41,6 +49,14 @@ Health reads the last successful cron timestamp and permitted index and cache st
 Local product suggestions are off by default. An administrator can enable them in Assistant configuration. When an operator selects a suggestion in the widget, the Assistant considers a small set of products related to the current installed product, skips installed products and uses only the bundled catalog. Offers are limited to one per Admin session, at least 14 days apart and at most two per UTC calendar month across the installation. The local database retains the offer counters; the Admin session tracks its own offer; disabling the setting stops new offers. No purchase or network request is made.
 
 Tickets lets an authorized operator review the exact support message and module context before sending. The server must acknowledge delivery. Recheck ticket history after a timeout. Ticket access and unread checks require a connected support service but no AI credential.
+
+### Report a problem
+
+Choose **Report an issue** below an answer or local search result, or open **Tickets**. The shortcut copies only your question into a draft. Select the affected enabled KramKit module or choose a general Magento issue. Describe what happened, the steps to reproduce it and the expected result. Remove customer details and credentials. Review the message and confirm it once to send it.
+
+Support, bug reports, configuration help and Magento diagnostics offer **Include diagnostics for this ticket**. The basic ticket contains Magento and selected module versions when known. The expanded review lists enabled KramKit modules and their verified versions, including unknown versions, PHP, Magento edition, deployment mode, Admin action, configuration scope and available locale, currency and theme. An authorized operator can also share a summary of the last successful cron run and the permitted cache and indexer states. A recent run means at least one job succeeded within 24 hours.
+
+For supported modules, the review includes effective on/off values from the selected module's Assistant profile if your role can configure it. It excludes text settings and storage paths. Clear the checkbox to omit the expanded snapshot. Replies and feature or service requests never attach it automatically. This one-time support submission does not enroll the store in inventory synchronization or send diagnostic data to a model. It excludes logs, customer records, page URLs and credentials. Install the matching Core update before sending a detailed report.
 
 ## Engineering references
 

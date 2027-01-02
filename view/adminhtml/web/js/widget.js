@@ -5,7 +5,9 @@ define(['jquery', 'mage/translate'], function ($, $t) {
         var root = $(element), panel = root.find('#kk-panel'), launch = root.find('.kk-launch'),
             body = root.find('.kk-body'), status = root.find('.kk-status'), thread = root.find('.kk-thread'),
             plans = root.find('[data-pane="plans"]'), health = root.find('[data-pane="report"]'),
-            question = root.find('.kk-question'), ticket = '', opened = false, busy = false, questionRevision = 0;
+            question = root.find('.kk-question'), ticket = '', opened = false, busy = false, questionRevision = 0,
+            draftRevision = 0, ticketDirty = false, supportProducts = {}, supportModuleExplicit = false,
+            defaultSupportModule = '';
 
         function line(container, value, style) {
             return $('<p>').addClass(style || '').text(String(value)).appendTo(container);
@@ -162,6 +164,7 @@ define(['jquery', 'mage/translate'], function ($, $t) {
                     config.module = next.module;
                     thread.empty();
                     question.val('');
+                    draftRevision++;
                     root.find('.kk-draft').empty();
                     settings(next);
                     body.scrollTop(0);
@@ -175,6 +178,7 @@ define(['jquery', 'mage/translate'], function ($, $t) {
                 name = data.products[data.module] || data.module || 'Magento',
                 version = data.version ? ' · ' + data.version : '';
 
+            setSupportProducts(data);
             root.find('header small').text(name + version + ' · ' + config.scope);
             root.find('[data-tab="plans"]').prop('hidden', !Object.keys(data.products).length);
             plans.empty();
@@ -274,11 +278,120 @@ define(['jquery', 'mage/translate'], function ($, $t) {
         }
 
         function newTicket(id) {
+            draftRevision++;
             ticket = id || '';
+            ticketDirty = false;
+            supportModuleExplicit = false;
+            root.find('.kk-support-module').val(defaultSupportModule);
             root.find('.kk-share-need').prop('checked', false);
+            root.find('.kk-include-diagnostics').prop('checked', true);
             root.find('.kk-new').prop('hidden', !!ticket);
             root.find('.kk-case,.kk-draft').empty();
-            root.find('.kk-subject,.kk-body-text').val('');
+            root.find('.kk-subject,.kk-body-text,.kk-steps,.kk-expected').val('');
+            updateTicketFields();
+        }
+
+        function setSupportProducts(data) {
+            var select = root.find('.kk-support-module'), previous = select.val();
+
+            supportProducts = data.support_products || {};
+            defaultSupportModule = Object.prototype.hasOwnProperty.call(supportProducts, data.module) ? data.module : '';
+            select.empty();
+            $('<option>').val('').text($t('Magento or general issue')).appendTo(select);
+            $.each(supportProducts, function (id, label) {
+                $('<option>').val(id).text(label).appendTo(select);
+            });
+            select.val(supportModuleExplicit && (previous === '' ||
+                Object.prototype.hasOwnProperty.call(supportProducts, previous)) ? previous : defaultSupportModule);
+            if (ticketDirty && previous !== select.val()) {
+                draftRevision++;
+                root.find('.kk-draft').empty();
+            }
+        }
+
+        function reportIssue(questionText, module) {
+            if (busy) {
+                status.text($t('Wait for the current request to finish before starting a ticket.'));
+                return;
+            }
+            if (ticket || ticketDirty || root.find('.kk-draft').children().length) {
+                status.text($t('You already have a ticket draft or reply. Finish or clear it before starting another.'));
+                return;
+            }
+            newTicket();
+            root.find('.kk-type').val('bug_report');
+            if (module) {
+                root.find('.kk-support-module').val(Object.prototype.hasOwnProperty.call(supportProducts, module) ? module : '');
+                supportModuleExplicit = true;
+            }
+            root.find('.kk-body-text').val(questionText);
+            ticketDirty = true;
+            draftRevision++;
+            updateTicketFields();
+            tab('support');
+            root.find('.kk-subject').trigger('focus');
+        }
+
+        function problemType() {
+            return !ticket && ['support', 'bug_report', 'configuration_help', 'magento_diagnostics']
+                .indexOf(root.find('.kk-type').val()) !== -1;
+        }
+
+        function updateTicketFields() {
+            root.find('.kk-problem-fields').prop('hidden', !problemType());
+            root.find('.kk-count-feature').prop('hidden', !!ticket || root.find('.kk-type').val() !== 'feature_request');
+        }
+
+        function reviewValue(container, label, item) {
+            if (item === undefined || item === null || item === '') {
+                return;
+            }
+            var row = $('<div class="kk-review-row">').appendTo(container);
+
+            $('<span class="kk-review-label">').text(label).appendTo(row);
+            $('<span>').text(typeof item === 'object' ? JSON.stringify(item) : String(item)).appendTo(row);
+        }
+
+        function reviewMap(container, label, map) {
+            if (!map || typeof map !== 'object') {
+                return;
+            }
+            var details = $('<details class="kk-review-list">').appendTo(container);
+
+            $('<summary>').text(label).appendTo(details);
+            if (!Object.keys(map).length) {
+                line(details, $t('None available'), 'kk-note');
+            }
+            $.each(map, function (name, item) {
+                reviewValue(details, name, typeof item === 'boolean' ? value(item, false) :
+                    (item === null || item === '' ? $t('Unknown') : item));
+            });
+        }
+
+        function reviewContext(box, context, showDiagnostics) {
+            if (!context) {
+                return;
+            }
+            var section = $('<div class="kk-review-context">').appendTo(box), diagnostics = context.diagnostics;
+
+            $('<strong>').text($t('Ticket context')).appendTo(section);
+            reviewValue(section, $t('Module'), context.module);
+            reviewValue(section, $t('Module version'), context.version === null || context.version === '' ? $t('Unknown') : context.version);
+            reviewValue(section, $t('Magento version'), context.magento === null || context.magento === '' ? $t('Unknown') : context.magento);
+            if (!showDiagnostics || !diagnostics || typeof diagnostics !== 'object') {
+                return;
+            }
+            $('<strong>').text($t('Diagnostics included for this ticket')).appendTo(section);
+            line(section, $t('Review these details before sending them to KramKit support.'), 'kk-note');
+            $.each({php: $t('PHP version'), edition: $t('Magento edition'), mode: $t('Mode'),
+                scope: $t('Scope'), page: $t('Page'), locale: $t('Locale'), currency: $t('Currency'),
+                theme: $t('Theme'), cron: $t('Cron')}, function (key, label) {
+                reviewValue(section, label, diagnostics[key]);
+            });
+            reviewMap(section, $t('Enabled KramKit modules and versions'), diagnostics.modules);
+            reviewMap(section, $t('Affected module settings'), diagnostics.settings);
+            reviewMap(section, $t('Caches'), diagnostics.caches);
+            reviewMap(section, $t('Indexes'), diagnostics.indexes);
         }
 
         function tickets(data) {
@@ -303,25 +416,50 @@ define(['jquery', 'mage/translate'], function ($, $t) {
         }
 
         function draft() {
-            request('draft', {
+            var revision = draftRevision, eligible = problemType(), payload = {
                 type: root.find('.kk-type').val(), subject: root.find('.kk-subject').val(),
                 share_need: !ticket && root.find('.kk-type').val() === 'feature_request' &&
                     root.find('.kk-share-need').prop('checked') === true,
                 body: root.find('.kk-body-text').val(), id: ticket
-            }, function (data) {
-                var output = root.find('.kk-draft').empty(), box = card(output, $t('Share with KramKit support')),
-                    preview = data.preview;
+            };
 
-                line(box, preview.id || root.find('.kk-type option:selected').text() + ' · ' + preview.subject);
-                line(box, preview.body);
+            if (!ticket) {
+                payload.support_module = root.find('.kk-support-module').val() || '';
+            }
+            if (eligible) {
+                payload.include_diagnostics = root.find('.kk-include-diagnostics').prop('checked') === true;
+                payload.steps = root.find('.kk-steps').val();
+                payload.expected = root.find('.kk-expected').val();
+            }
+            request('draft', payload, function (data) {
+                if (revision !== draftRevision) {
+                    status.text($t('The message changed. Review it again before sending.'));
+                    return;
+                }
+                var output = root.find('.kk-draft').empty(), box = card(output, $t('Share with KramKit support')),
+                    preview = data.preview || {};
+
+                line(box, preview.id || root.find('.kk-type option:selected').text() + ' · ' + (preview.subject || ''));
+                reviewValue(box, $t('Message'), preview.body);
+                if (eligible) {
+                    reviewValue(box, $t('Steps to reproduce'), preview.steps);
+                    reviewValue(box, $t('Expected result'), preview.expected);
+                }
                 if (preview.share_need) {
                     line(box, $t('Also count this feature request for the selected product.'));
                 }
-                if (preview.context) {
-                    line(box, [preview.context.module, preview.context.version, 'Magento ' + preview.context.magento].join(' '));
-                }
+                reviewContext(box, preview.context, eligible);
                 sources(box, data.items);
+                button(box, $t('Edit message'), function () {
+                    output.empty();
+                    root.find('.kk-body-text').trigger('focus');
+                });
                 button(box, $t('Send this message'), function () {
+                    if (revision !== draftRevision) {
+                        output.empty();
+                        status.text($t('The message changed. Review it again before sending.'));
+                        return;
+                    }
                     request('send', {id: data.review}, function (result) {
                         newTicket();
                         line(output, $t('Message accepted for ticket') + ' ' + result.id);
@@ -396,17 +534,25 @@ define(['jquery', 'mage/translate'], function ($, $t) {
             tab($(this).attr('data-tab'));
         });
         root.find('.kk-type').on('change', function () {
-            root.find('.kk-count-feature').prop('hidden', this.value !== 'feature_request');
+            updateTicketFields();
             root.find('.kk-share-need').prop('checked', false);
         });
-        root.find('.kk-type,.kk-subject,.kk-body-text,.kk-share-need').on('input change', function () {
+        root.find('.kk-support-module').on('change', function () {
+            supportModuleExplicit = true;
+            root.find('.kk-share-need').prop('checked', false);
+        });
+        root.find('.kk-type,.kk-subject,.kk-body-text,.kk-share-need,.kk-steps,.kk-expected,.kk-include-diagnostics,.kk-support-module').on('input change', function () {
+            draftRevision++;
+            ticketDirty = true;
             root.find('.kk-draft').empty();
         });
+        updateTicketFields();
         question.on('input', function () {
             questionRevision++;
         });
         root.find('[data-do]').on('click', function () {
-            var op = $(this).attr('data-do'), text = question.val().trim(), revision = questionRevision;
+            var op = $(this).attr('data-do'), originalQuestion = question.val(), text = originalQuestion.trim(),
+                revision = questionRevision;
 
             if (busy) {
                 return;
@@ -432,6 +578,11 @@ define(['jquery', 'mage/translate'], function ($, $t) {
                         question.val('');
                     }
                     showResult(thread, result, op === 'ask');
+                    if (config.features && config.features.support) {
+                        button(thread, $t('Report an issue'), function () {
+                            reportIssue(originalQuestion, result.module);
+                        }).addClass('kk-report-issue');
+                    }
                     body.scrollTop(body[0].scrollHeight);
                 });
             } else {

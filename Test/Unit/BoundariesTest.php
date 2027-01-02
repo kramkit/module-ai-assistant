@@ -163,17 +163,44 @@ class BoundariesTest extends TestCase
         $knowledge = new Knowledge($central, $reader, new SafeText());
         $products = json_decode(file_get_contents($dir . '/products.json'), true, 8, JSON_THROW_ON_ERROR);
         $guides = json_decode(file_get_contents($dir . '/guides.json'), true, 8, JSON_THROW_ON_ERROR);
-        $versions = array_column($guides, 'versions', 'module');
+        $versions = [];
+        foreach ($guides as $guide) {
+            foreach ($guide['versions'] as $version) {
+                $versions[$guide['module']][$version] = $guide['url'];
+            }
+        }
+        foreach ([
+            'KramKit_CronQueueManager' => '1.1.0',
+            'KramKit_EuProductSafety' => '1.3.0',
+            'KramKit_EuProductSafetyFeed' => '1.3.0',
+            'KramKit_ProductAlerts' => '1.0.1',
+            'KramKit_ProductGrid' => '1.0.0',
+            'KramKit_ProductReviews' => '1.3.0',
+            'KramKit_ShippingTableRates' => '1.0.0',
+            'KramKit_UrlRewriteRepair' => '1.1.0',
+        ] as $module => $stable) {
+            self::assertArrayHasKey($stable, $versions[$module], $module);
+            $candidate = $stable . ($module === 'KramKit_ProductGrid' ? '-rc.2' : '-rc.1');
+            self::assertArrayHasKey($candidate, $versions[$module], $module);
+        }
         foreach ($products as $entry) {
             $module = $entry['module'];
-            foreach (['module', 'name', 'package'] as $field) {
-                $query = 'How do I configure ' . $entry[$field] . '?';
-                self::assertSame($query, (new SafeText())->input($query));
-                $lookup = $knowledge->lookup($query, 'KramKit_AiAssistant', [$module => $versions[$module][0]]);
-                self::assertSame($module, $lookup['module']);
-                $links = array_column($lookup['items'], 'url', 'kind');
-                self::assertSame($entry['url'], $links['current'], $module);
-                self::assertNotEmpty($links['guide'], $module);
+            self::assertArrayHasKey($module, $versions);
+            foreach ($versions[$module] as $version => $url) {
+                $installed = [$module => $version];
+                $expected = str_contains($entry['url'], '#') ? $entry['url'] : $entry['url'] . "knowledge/$version/";
+                self::assertSame($expected, $url, $module);
+                foreach (['module', 'name', 'package'] as $field) {
+                    $query = 'How do I configure ' . $entry[$field] . '?';
+                    self::assertSame($query, (new SafeText())->input($query));
+                    $lookup = $knowledge->lookup($query, 'KramKit_AiAssistant', $installed);
+                    self::assertSame($module, $lookup['module']);
+                    $links = array_column($lookup['items'], 'url', 'kind');
+                    self::assertSame($entry['url'], $links['current'], $module);
+                    self::assertSame($expected, $links['guide'], $module);
+                }
+                $follow = $knowledge->search('What should I check next?', $module, $installed);
+                self::assertSame($expected, array_column($follow, 'url', 'kind')['guide'], $module);
             }
             $query = 'How do I configure ' . $entry['package'] . '?';
             foreach ([null, '999.0.0'] as $other) {

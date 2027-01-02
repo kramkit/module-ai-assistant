@@ -7,6 +7,8 @@ use Magento\Framework\Exception\LocalizedException;
 
 class SafeText
 {
+    private ?array $publicIdentifiers = null;
+
     public function input(mixed $value, int $max = 1800): string
     {
         if (!is_string($value) || trim($value) === '' || !mb_check_encoding($value, 'UTF-8')
@@ -31,8 +33,24 @@ class SafeText
             return false;
         }
         // Only complete public identifiers shipped with this module can pass the length check.
-        $products = json_decode(file_get_contents(dirname(__DIR__) . '/etc/products.json'), true, 8, JSON_THROW_ON_ERROR);
-        return (bool)array_diff($tokens[0], array_column($products, 'module'), array_column($products, 'package'));
+        if ($this->publicIdentifiers === null) {
+            $products = json_decode(
+                file_get_contents(dirname(__DIR__) . '/etc/products.json'),
+                true,
+                8,
+                JSON_THROW_ON_ERROR
+            );
+            $this->publicIdentifiers = array_fill_keys(
+                [...array_column($products, 'module'), ...array_column($products, 'package')],
+                true
+            );
+        }
+        foreach ($tokens[0] as $token) {
+            if (!isset($this->publicIdentifiers[$token])) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public function link(mixed $value): ?string

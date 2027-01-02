@@ -257,8 +257,17 @@
             "1.1.0-rc.1"
         ],
         "title": "Cron & Queue Manager configuration",
-        "body": "Use Stores → Configuration for the module settings described in the release README. Grant only the required read and acknowledgement permissions. Keep production sampling and threshold policies; the one-sample incident threshold in this gallery is for the disposable fixture only.",
+        "body": "Grant View background activity for all stores to authorized operators. Open System → Tools → Cron & Queue Manager and review Needs attention. Check job history in UTC and verify the worker and queue transport before considering recovery. Recovery requires separate authorization.",
         "url": "https://kramkit.com/extensions/cron-queue-manager/knowledge/1.1.0-rc.1/"
+    },
+    {
+        "module": "KramKit_CronQueueManager",
+        "versions": [
+            "1.1.0"
+        ],
+        "title": "Cron & Queue Manager configuration",
+        "body": "Grant View background activity for all stores to authorized operators. Open System → Tools → Cron & Queue Manager and review Needs attention. Check job history in UTC and verify the worker and queue transport before considering recovery. Recovery requires separate authorization.",
+        "url": "https://kramkit.com/extensions/cron-queue-manager/knowledge/1.1.0/"
     },
     {
         "module": "KramKit_CustomerApproval",
@@ -324,9 +333,19 @@
         "url": "https://kramkit.com/extensions/eu-product-safety/knowledge/1.3.0-rc.1/"
     },
     {
+        "module": "KramKit_EuProductSafety",
+        "versions": [
+            "1.3.0"
+        ],
+        "title": "EU Product Safety configuration",
+        "body": "Open Catalog → EU Product Safety. Create a profile for one store view and publish a reviewed revision. Enable Show Published Safety Information under Stores → Configuration → KramKit → EU Product Safety for that view. Check the product page and Catalog → Safety Coverage.",
+        "url": "https://kramkit.com/extensions/eu-product-safety/knowledge/1.3.0/"
+    },
+    {
         "module": "KramKit_EuProductSafetyFeed",
         "versions": [
-            "1.3.0-rc.1"
+            "1.3.0-rc.1",
+            "1.3.0"
         ],
         "title": "EU Product Safety Feed Adapter configuration",
         "body": "Install the adapter after Magento has a default website, EU Product Safety ^1.3 and Product Feed ^2.6. Set up a named connection and an approved mapping for the intended seller, store and offer. Review the published safety revision and mapping before any seller-side action.",
@@ -441,6 +460,15 @@
         "url": "https://kramkit.com/extensions/product-alerts/knowledge/1.0.1-rc.1/"
     },
     {
+        "module": "KramKit_ProductAlerts",
+        "versions": [
+            "1.0.1"
+        ],
+        "title": "Back in Stock & Price Alerts configuration",
+        "body": "Open Stores → Configuration → KramKit → Back in Stock & Price Alerts. Select the store view, enable stock alerts, price alerts or both, and choose confirmation and notification templates. Check inventory, indexers, cron, HTTPS, sender identity and website sending limits; review native alert cutover before overlapping channels.",
+        "url": "https://kramkit.com/extensions/product-alerts/knowledge/1.0.1/"
+    },
+    {
         "module": "KramKit_ProductAttachments",
         "versions": [
             "1.0.0-rc.2"
@@ -464,8 +492,17 @@
             "1.0.0-rc.2"
         ],
         "title": "Product Grid & Bulk Editor configuration",
-        "body": "Review scope and permissions in the release README. Test selections, exclusions and review metadata before rollout.",
+        "body": "In Catalog → Products, select the rows and choose Bulk edit with preview. Alternatively, open Catalog → Product Bulk Editor and enter one exact SKU per line. Review the store scope, exclusions and proposed values before applying. Check Catalog → Bulk Edit History and the storefront.",
         "url": "https://kramkit.com/extensions/product-grid/knowledge/1.0.0-rc.2/"
+    },
+    {
+        "module": "KramKit_ProductGrid",
+        "versions": [
+            "1.0.0"
+        ],
+        "title": "Product Grid & Bulk Editor configuration",
+        "body": "In Catalog → Products, select the rows and choose Bulk edit with preview. Alternatively, open Catalog → Product Bulk Editor and enter one exact SKU per line. Review the store scope, exclusions and proposed values before applying. Check Catalog → Bulk Edit History and the storefront.",
+        "url": "https://kramkit.com/extensions/product-grid/knowledge/1.0.0/"
     },
     {
         "module": "KramKit_ProductImport",
@@ -502,6 +539,15 @@
         "title": "Product Reviews & Q&A configuration",
         "body": "Grant question moderation and publication separately. Keep guest submissions off until the store accepts them. Review store restrictions, team routing and local support hours before distributing the queue. Magento continues to own review approvals and ratings.",
         "url": "https://kramkit.com/extensions/product-reviews/knowledge/1.3.0-rc.1/"
+    },
+    {
+        "module": "KramKit_ProductReviews",
+        "versions": [
+            "1.3.0"
+        ],
+        "title": "Product Reviews & Q&A configuration",
+        "body": "Open Stores → Configuration → KramKit → Product Reviews & Q&A and select a test store. Enable Product Reviews & Q&A. Keep guest submissions off until approved. Check Marketing → Product Questions and Marketing → Review Moderation with the appropriate permissions.",
+        "url": "https://kramkit.com/extensions/product-reviews/knowledge/1.3.0/"
     },
     {
         "module": "KramKit_ProfitMarginReports",
@@ -558,6 +604,15 @@
         "url": "https://kramkit.com/extensions/shipping-table-rates/knowledge/1.0.0-rc.1/"
     },
     {
+        "module": "KramKit_ShippingTableRates",
+        "versions": [
+            "1.0.0"
+        ],
+        "title": "Shipping Table Rates & Estimator configuration",
+        "body": "Open Stores → Configuration → Sales → Delivery Methods → KramKit Shipping Table Rates & Estimator. Enable the carrier and product estimates for the intended store view. Compare the draft before publication. The first publication supersedes the inherited fallback for that view.",
+        "url": "https://kramkit.com/extensions/shipping-table-rates/knowledge/1.0.0/"
+    },
+    {
         "module": "KramKit_Smtp",
         "versions": [
             "1.0.0-rc.1"
@@ -583,6 +638,15 @@
         "title": "URL Rewrite Repair configuration",
         "body": "Review permissions and store scope. The optional route-verification marker is off by default; review the release README before exposing numeric identifiers. Admin displays verification commands but does not contact the storefront.",
         "url": "https://kramkit.com/extensions/url-rewrite-repair/knowledge/1.1.0-rc.1/"
+    },
+    {
+        "module": "KramKit_UrlRewriteRepair",
+        "versions": [
+            "1.1.0"
+        ],
+        "title": "URL Rewrite Repair configuration",
+        "body": "Review Stores → Configuration → General → Web → URL Rewrite Monitoring for the intended store. Monitoring is enabled by default for active store views. Check the default cron group and open Marketing → SEO & Search → URL Rewrite Diagnostics. The optional route marker is off by default.",
+        "url": "https://kramkit.com/extensions/url-rewrite-repair/knowledge/1.1.0/"
     },
     {
         "module": "KramKit_Webhooks",

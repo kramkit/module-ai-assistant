@@ -59,6 +59,24 @@ $init = ['KramKit_AiAssistant/js/widget' => $settings];
                         <label><?= $escaper->escapeHtml(__('Subject')) ?>
                             <input class="kk-subject" maxlength="120" autocomplete="off"/>
                         </label>
+                        <label><?= $escaper->escapeHtml(__('Affected module')) ?>
+                            <select class="kk-support-module">
+                                <option value=""><?= $escaper->escapeHtml(__('Magento or general issue')) ?></option>
+                            </select>
+                        </label>
+                        <div class="kk-problem-fields">
+                            <label><?= $escaper->escapeHtml(__('Steps to reproduce (optional)')) ?>
+                                <textarea class="kk-steps" rows="3" maxlength="1200"></textarea>
+                            </label>
+                            <label><?= $escaper->escapeHtml(__('Expected result (optional)')) ?>
+                                <textarea class="kk-expected" rows="2" maxlength="800"></textarea>
+                            </label>
+                            <label class="kk-diagnostics-choice">
+                                <input type="checkbox" class="kk-include-diagnostics" checked>
+                                <?= $escaper->escapeHtml(__('Include diagnostics for this ticket')) ?>
+                            </label>
+                            <p class="kk-note"><?= $escaper->escapeHtml(__('The Magento version and selected module are always included. Diagnostics add PHP, page, scope, enabled KramKit versions, permitted on/off settings for the affected module and available health details. Review them before sending.')) ?></p>
+                        </div>
                     </div>
                     <label><?= $escaper->escapeHtml(__('Message')) ?>
                         <textarea class="kk-body-text" rows="4" maxlength="1800"></textarea>
