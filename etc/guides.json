@@ -1177,5 +1177,77 @@
         "title": "KramKit AI Assistant",
         "body": "Configuration\nOpen Stores → Configuration → General → KramKit AI Assistant. Grant Assistant permissions under System → Permissions → User Roles and sign in again. Open the intended KramKit section and store scope before selecting Settings.\n\nVerification\nUse Ask → Search locally with an installed module name or Composer package. On a test scope, preview a supported setting, approve it, reload the native form, then use Settings → Recent plans to undo it and check inheritance.\n\nChanges\nKeep the exact installed release notes in the limited search results after refreshing the public catalog. A match on the product name alone no longer prioritizes a generic introduction over setup and release details.",
         "url": "https://kramkit.com/extensions/#KramKit_AiAssistant"
+    },
+    {
+        "module": "KramKit_AiAssistant",
+        "versions": [
+            "0.1.2"
+        ],
+        "title": "KramKit AI Assistant",
+        "body": "Configuration\nOpen Stores → Configuration → General → KramKit AI Assistant. Grant Assistant permissions under System → Permissions → User Roles and sign in again. Open the intended KramKit section and store scope before selecting Settings.\n\nVerification\nUse Ask → Search locally with an installed module name or Composer package. On a test scope, preview a supported setting, approve it, reload the native form, then use Settings → Recent plans to undo it and check inheritance.\n\nChanges\nKeep the exact installed release notes in the limited search results after refreshing the public catalog. A match on the product name alone no longer prioritizes a generic introduction over setup and release details.",
+        "url": "https://kramkit.com/extensions/#KramKit_AiAssistant"
+    },
+    {
+        "module": "KramKit_AiAssistant",
+        "versions": [
+            "0.1.3"
+        ],
+        "title": "KramKit AI Assistant",
+        "body": "Configuration\nOpen Stores → Configuration → General → KramKit AI Assistant. Grant Assistant permissions under System → Permissions → User Roles and sign in again. Open the intended KramKit section and store scope before selecting Settings.\n\nVerification\nUse Ask → Search locally with an installed module name or Composer package. On a test scope, preview a supported setting, approve it, reload the native form, then use Settings → Recent plans to undo it and check inheritance.\n\nChanges\nLocal search includes the stable guides for AI Assistant, Core, AJAX Cart, Company Accounts, Configurable Product Matrix, Product Reviews and Request a Quote. Search by product name, Magento module or Composer package without connecting the store.",
+        "url": "https://kramkit.com/extensions/#KramKit_AiAssistant"
+    },
+    {
+        "module": "KramKit_Core",
+        "versions": [
+            "0.1.2"
+        ],
+        "title": "KramKit Core",
+        "body": "Configuration\nOpen System → Tools → KramKit Extensions to see enabled modules and locally verified versions. Open Connect store only when the workspace has approved the store and the owner can confirm the public fingerprint. Inventory and chat access use separate approvals.\n\nVerification\nCompare the inventory with the enabled Magento modules. Use php bin/magento kramkit:central:connection status to check local connection state before a shared chat enrollment.\n\nChanges\nRefresh public guides for installed releases and review optional diagnostics before sharing a support request. Connection, chat and support permissions remain separate.",
+        "url": "https://kramkit.com/extensions/#KramKit_Core"
+    },
+    {
+        "module": "KramKit_AjaxCart",
+        "versions": [
+            "1.3.1"
+        ],
+        "title": "AJAX Cart & Quick View",
+        "body": "Configuration\nOpen Stores → Configuration → KramKit → AJAX Cart & Quick View and choose a test store view. Enable Quick View first. Add-to-cart, the drawer, recommendations and direct recommendation purchases have separate switches.\n\nVerification\nOpen an eligible listing and check Quick View. With the drawer enabled, test a supported variant or quantity change and confirm the saved cart. If direct recommendations are enabled, verify the displayed total and each saved line after a multi-item add.\n\nChanges\nThis release adds an optional Assistant profile. Review ratings, review counts and previous or next navigation in Quick View. Open Assistant → Settings at the intended scope, select the module, preview the changes and check the result on staging. After applying a plan, use Recent plans to undo it.",
+        "url": "https://kramkit.com/extensions/ajax-cart/knowledge/1.3.1/"
+    },
+    {
+        "module": "KramKit_CompanyAccounts",
+        "versions": [
+            "1.1.2"
+        ],
+        "title": "Company Accounts",
+        "body": "Configuration\nOpen Stores → Configuration → Customers → Company Accounts and select the website. Enable storefront accounts and review purchasing, invitations and alerts separately. Grant company review, ownership recovery and purchase reporting separately.\n\nVerification\nApprove a test company and verify its owner, buyers and storefront company list. For purchasing, test approval with the intended website and check the displayed due-date terms when a credit provider is active.\n\nChanges\nThis release adds an optional Assistant profile. Review the Save to Company List shortcut on product pages at default or website scope. Existing buyer permissions still apply. Open Assistant → Settings at the intended scope, select the module, preview the changes and check the result on staging. After applying a plan, use Recent plans to undo it.",
+        "url": "https://kramkit.com/extensions/company-accounts/knowledge/1.1.2/"
+    },
+    {
+        "module": "KramKit_ConfigurableProductMatrix",
+        "versions": [
+            "1.0.1"
+        ],
+        "title": "Configurable Product Matrix",
+        "body": "Configuration\nOpen Stores → Configuration → Catalog → KramKit Configurable Product Matrix. Select one test store view and enter an eligible configurable product in Allowed Parent SKUs before enabling the matrix.\n\nVerification\nVerify variant availability, per-line pricing and cart persistence on the test product. If enabling automatic quantity reductions for replenishment, review the changed quantities before accepting a draft and test its undo action.\n\nChanges\nThis release adds an optional Assistant profile. Review the display of variant SKUs, unavailable variants and swatches. The settings do not change stock availability. Open Assistant → Settings at the intended scope, select the module, preview the changes and check the result on staging. After applying a plan, use Recent plans to undo it.",
+        "url": "https://kramkit.com/extensions/configurable-product-matrix/knowledge/1.0.1/"
+    },
+    {
+        "module": "KramKit_ProductReviews",
+        "versions": [
+            "1.3.1"
+        ],
+        "title": "Product Reviews & Q&A",
+        "body": "Configuration\nIn Stores → Configuration → KramKit → Product Reviews & Q&A, choose a test store and enable the feature. Keep guest submissions off unless approved. Grant moderation and publication permissions separately.\n\nVerification\nCheck Marketing → Product Questions and Marketing → Review Moderation. Review and publish a test question with the appropriate role. Verify shopper visibility while keeping native review approvals and ratings in Magento.\n\nChanges\nThis release adds an optional Assistant profile. Review discussion highlights. An unfiltered discussion needs at least five ratings. Open Assistant → Settings at the intended scope, select the module, preview the changes and check the result on staging. After applying a plan, use Recent plans to undo it.",
+        "url": "https://kramkit.com/extensions/product-reviews/knowledge/1.3.1/"
+    },
+    {
+        "module": "KramKit_RequestQuote",
+        "versions": [
+            "1.0.4"
+        ],
+        "title": "Request a Quote",
+        "body": "Configuration\nOpen Stores → Configuration → Sales → Request a Quote for the target store view. Review request links and notification switches separately. Grant View Quote Requests separately from permission to send and decline offers.\n\nVerification\nSubmit a synthetic quote request from an eligible product or listing. Confirm it arrives in the authorized staff inbox and check the customer’s offer journey on the intended store view.\n\nChanges\nOn Magento Open Source 2.4.8-p5 with Inventory Sales 1.3.3-p3, regular checkout and quote conversion use shared stock locks and refresh reservations before submission. Inventory Sales 1.3.4 provides native locks. Use synchronous checkout and test concurrent offers for the last unit. Review quote action visibility on category and search results in Assistant → Settings.",
+        "url": "https://kramkit.com/extensions/request-quote/knowledge/1.0.4/"
     }
 ]
